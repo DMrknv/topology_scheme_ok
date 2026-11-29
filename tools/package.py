@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORIES = ['desktop', 'tests', 'tools', 'samples', 'docs', '.github/workflows']
+DIRECTORIES = ['desktop', 'tests', 'tools', 'samples', 'docs']
 EXTENSIONS = {'.csproj', '.cs', '.xaml', '.ico', '.manifest', '.ps1', '.py', '.txt', '.csv',
               '.md', '.pdf', '.drawio', '.png', '.puml', '.yml'}
 
@@ -14,7 +14,7 @@ def main():
     exe = release / 'RemBuro.exe'
     if not exe.is_file():
         raise SystemExit('Build the Release EXE with tools/build.ps1 before packaging.')
-    files = [ROOT / name for name in ['RemBuro.sln', 'README.md', '.gitignore']]
+    files = [ROOT / name for name in ['RemBuro.sln', 'README.md', '.gitignore', '.github/workflows/desktop.yml']]
     for folder in DIRECTORIES:
         for path in (ROOT / folder).rglob('*'):
             if path.is_file() and path.suffix.lower() in EXTENSIONS and not any(

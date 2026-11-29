@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 260" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Аксонометрический чертёж стиральной машины со снятым люком</title>
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0v5" stroke="#98ba9f" stroke-width=".5"/></pattern><pattern id="metal" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#a2c1a7"/><circle cx="6" cy="6" r=".8" fill="#a2c1a7"/></pattern></defs>
+<g stroke="#9cb6a2" opacity=".46" stroke-width=".8"><path stroke-dasharray="3 5" d="m35 204 209-74 149 60M56 61l257 107M206 5v244M89 218l196-68"/><path d="m65 79-9 3v119l9 4M52 85l9-4m-9 119 9-4m67 36 75 32m-75-36 3-8m76 33-3 8"/></g>
+<!-- Upper cover and service side, projected from the same cabinet geometry. -->
+<g stroke="#d2dfbf" stroke-width="1.4"><path fill="#3c5b4c" d="m88 65 121-42 70 32-121 42z"/><path fill="#324f43" d="m88 65 70 32v139l-70-34z"/><path fill="#466353" d="m158 97 121-42v139l-121 42z"/>
+<path stroke-width=".7" d="m95 65 115-39 61 29-113 38zM88 71l70 32 121-41M90 197l67 32M158 226l121-42m-180 4-1-94m48 23v95"/>
+<g transform="matrix(.83 .395 0 .94 88 65)"><rect x="9" y="18" width="66" height="115" rx="4" stroke="#9bb59b" stroke-width=".8"/><path d="M18 31q0-4 3-4h32q6 0 6 6v78q0 6-6 6H21q-3 0-3-3z" stroke-width="1"/><path d="M23 35h26q4 0 4 5v64q0 6-5 6H24" stroke-width=".75"/><path d="M30 41v53q0 4 3 4m6-55v50m8-47v41" stroke-width=".7"/>
+<circle cx="7" cy="12" r="1.4"/><path d="m6 12h2"/>
+<circle cx="77" cy="12" r="1.4"/><path d="m76 12h2"/>
+<circle cx="7" cy="136" r="1.4"/><path d="m6 136h2"/>
+<circle cx="77" cy="136" r="1.4"/><path d="m76 136h2"/>
+</g><g transform="matrix(.92 -.32 0 .96 158 97)">
+<path d="M0 3h131v26H0z" fill="#496754"/><rect x="7" y="8" width="36" height="13" rx="1.5"/><path d="M11 11h26v5H11z" stroke-width=".7"/><circle cx="64" cy="15" r="8"/><circle cx="64" cy="15" r="5.6" stroke-width=".8"/><path d="m64 9.5 1 4"/><rect x="85" y="8" width="25" height="9" rx="1" fill="#2a493e"/><path d="M89 12h9m3 0h4" stroke-width=".7"/>
+<circle cx="118" cy="11" r="1.6"/><circle cx="118" cy="18" r="1.6"/><path d="M6 33h119v101H6z" stroke-width=".6"/>
+<circle cx="66" cy="80" r="41" fill="#375545"/><circle cx="66" cy="80" r="38" fill="url(#hatch)"/><circle cx="66" cy="80" r="32.7" fill="#253f34"/><circle cx="66" cy="80" r="29.5" fill="url(#metal)"/><path d="M44 77q19 13 44 4M44 80q21 13 43 4" stroke-width=".8"/>
+<path d="M8 138h112M109 120h14v9h-14zM8 147v4h11v-5m87 0v5h10v-5" stroke-width=".9"/>
+</g></g>
+<!-- Exploded rings follow the axis of the loading hatch. -->
+<path d="m214 151 123 51" stroke="#d5eab8" stroke-width=".9" stroke-dasharray="5 3 1 3"/>
+
+<g transform="matrix(.92 -.32 0 .96 260 161)" stroke="#d6e3bd" stroke-width="1.2">
+<path fill="#40634f" fill-rule="evenodd" d="M-37 0a37 37 0 1 0 74 0a37 37 0 1 0 -74 0M-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/>
+<circle cx="30.8" cy="14.4" r="1" stroke-width=".65"/>
+<circle cx="-11.6" cy="31.9" r="1" stroke-width=".65"/>
+<circle cx="-32.8" cy="-8.8" r="1" stroke-width=".65"/>
+<circle cx="5.9" cy="-33.5" r="1" stroke-width=".65"/>
+</g>
+<g transform="matrix(.92 -.32 0 .96 293 174)" stroke="#d6e3bd" stroke-width="1.2">
+<path fill="#526e55" fill-rule="evenodd" d="M-42 0a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/>
+<circle cx="35.3" cy="16.5" r="1" stroke-width=".65"/>
+<circle cx="-13.3" cy="36.6" r="1" stroke-width=".65"/>
+<circle cx="-37.7" cy="-10.1" r="1" stroke-width=".65"/>
+<circle cx="6.8" cy="-38.4" r="1" stroke-width=".65"/>
+</g>
+<g transform="matrix(.92 -.32 0 .96 302 178)" stroke="#d6e3bd" stroke-width="1.2">
+<path fill="#68805c" fill-rule="evenodd" d="M-42 0a42 42 0 1 0 84 0a42 42 0 1 0 -84 0M-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/>
+<circle r="38.5" stroke-width=".65"/><circle r="28" fill="#3e5947" fill-opacity=".8"/><path d="M-20-14q18-15 34-8M-22-6q6-10 11-12M-20 14q18 15 35 3" stroke="#b6cdad" stroke-width="1"/><path d="M31-9q9-2 7 6v12q-1 5-8 6z" fill="#9eaf84"/>
+<circle cx="35.3" cy="16.5" r="1" stroke-width=".65"/>
+<circle cx="-13.3" cy="36.6" r="1" stroke-width=".65"/>
+<circle cx="-37.7" cy="-10.1" r="1" stroke-width=".65"/>
+<circle cx="6.8" cy="-38.4" r="1" stroke-width=".65"/>
+</g>
+<g stroke="#cbe4ae" stroke-width=".85"><path d="m175 58-26-28h-35m211 137 32-32h31"/><circle cx="175" cy="58" r="2.2" fill="#d9ecba"/><circle cx="325" cy="167" r="2" fill="#d9ecba"/><rect x="90" y="20" width="25" height="17" rx="2"/><rect x="388" y="126" width="25" height="17" rx="2"/></g>
+<g fill="#d8e8c4" font-family="monospace" font-size="9" text-anchor="middle"><text x="102.5" y="31.6">01</text><text x="400.5" y="137.5">02</text></g>
+<g stroke="#bacaab" stroke-width=".8" opacity=".7"><path d="M370 224v-21m0 21 16 7m-16-7-15 6"/></g><g fill="#bacaab" font-size="7" font-family="monospace"><text x="368" y="200">Z</text><text x="388" y="235">X</text><text x="348" y="235">Y</text></g></svg>
