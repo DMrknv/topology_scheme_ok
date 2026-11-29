@@ -1,0 +1,17 @@
+name: Desktop · Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build solution and run domain and WPF checks
+        shell: powershell
+        run: .\tools\build.ps1 -WindowsChecks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RemBuro-Windows
+          path: release/RemBuro.exe
