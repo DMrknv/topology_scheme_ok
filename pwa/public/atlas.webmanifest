@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "ru",
+  "name": "РемБюро — Атлас мастерской",
+  "short_name": "РемБюро",
+  "description": "Документы, исходники и практикум по ремонту бытовой техники",
+  "display": "standalone",
+  "background_color": "#f7f8f4",
+  "theme_color": "#172f29",
+  "icons": [
+    { "src": "./art/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./art/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Документация", "url": "./#/docs" },
+    { "name": "Разбор кода", "url": "./#/code" },
+    { "name": "Практикум", "url": "./#/guide" }
+  ]
+}

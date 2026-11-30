@@ -1,0 +1,67 @@
+name: Atlas · PWA
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: pwa }
+    outputs:
+      worker_sha: ${{ steps.release.outputs.worker_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: pwa/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        with: { name: RemBuro-Atlas-PWA, path: pwa/dist/ }
+      - name: Fingerprint the tested release
+        id: release
+        run: echo "worker_sha=$(sha256sum dist/sw.js | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Package the static site for Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: pwa/dist/
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: documentation
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: atlas-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the tested atlas
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify the public atlas and service worker
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          WORKER_SHA: ${{ needs.documentation.outputs.worker_sha }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          for file in index.html library.json sw.js; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+              --connect-timeout 10 --max-time 30 --retry-max-time 90 \
+              "${SITE_URL%/}/${file}?verify=${GITHUB_SHA}" --output "$file"
+          done
+          grep -Fq './atlas.webmanifest' index.html
+          jq -e 'any(.items[]; .kind == "doc") and any(.items[]; .kind == "code")' library.json
+          echo "$WORKER_SHA  sw.js" | sha256sum --check -

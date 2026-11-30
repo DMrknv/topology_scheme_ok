@@ -1,0 +1,149 @@
+@startuml
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam classBackgroundColor #F1F6EF
+skinparam classBorderColor #41725A
+skinparam arrowColor #526C60
+hide circle
+hide methods
+entity roles {
+  * id : PK
+  --
+  code : UQ
+  name
+}
+entity users {
+  * id : PK
+  --
+  role_id : FK
+  email : UQ
+  full_name, password_hash
+  daily_limit
+}
+entity workshops {
+  * id : PK
+  --
+  name : UQ
+  address
+}
+entity appliance_models {
+  * id : PK
+  --
+  category, brand, model
+  UQ(brand, model)
+}
+entity clients {
+  * id : PK
+  --
+  alias, phone : UQ(phone)
+  email : UQ
+}
+entity appliances {
+  * id : PK
+  --
+  model_id, workshop_id : FK
+  owner_id : FK
+  serial : UQ
+  warranty_until
+}
+entity repair_intakes {
+  * id : PK
+  --
+  appliance_id, client_id : FK
+  received_at, fault
+}
+entity work_orders {
+  * id : PK
+  --
+  intake_id : FK, UQ
+  number : UQ
+  status, priority, due_on
+  issued_at
+}
+entity work_slots {
+  * id : PK
+  --
+  order_id : FK, UQ
+  technician_id : FK
+  planned_on
+}
+entity warranty_cases {
+  * id : PK
+  --
+  order_id : FK, UQ
+  basis, accepted_on
+}
+entity service_rates {
+  * id : PK
+  --
+  name : UQ
+  base_price
+}
+entity protocols {
+  * id : PK
+  --
+  order_id : FK, UQ
+  rate_id : FK (optional)
+  diagnosis, works
+  labor_amount, closed_at
+}
+entity checklist_items {
+  * id : PK
+  --
+  protocol_id : FK
+  label, checked, sort_no
+}
+entity spare_parts {
+  * id : PK
+  --
+  article : UQ
+  name, price
+  stock, minimum
+}
+entity parts_usage {
+  * id : PK
+  --
+  protocol_id, part_id : FK
+  quantity, unit_price
+}
+entity status_history {
+  * id : PK
+  --
+  order_id, author_id : FK
+  old_status, new_status
+  reason, changed_at
+}
+entity notes {
+  * id : PK
+  --
+  order_id, author_id : FK
+  title, body
+}
+entity notifications {
+  * id : PK
+  --
+  user_id : FK
+  kind, message, is_read
+}
+roles ||--o{ users
+appliance_models ||--o{ appliances
+workshops ||--o{ appliances
+clients ||--o{ appliances
+clients ||--o{ repair_intakes
+appliances ||--o{ repair_intakes
+repair_intakes ||--o| work_orders
+work_orders ||--o| work_slots
+users ||--o{ work_slots
+work_orders ||--o| warranty_cases
+work_orders ||--o| protocols
+service_rates |o--o{ protocols
+protocols ||--o{ checklist_items
+protocols ||--o{ parts_usage
+spare_parts ||--o{ parts_usage
+work_orders ||--o{ status_history
+users ||--o{ status_history
+work_orders ||--o{ notes
+users ||--o{ notes
+users ||--o{ notifications
+@enduml

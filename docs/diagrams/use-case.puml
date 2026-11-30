@@ -1,0 +1,53 @@
+@startuml
+skinparam dpi 160
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam usecaseBackgroundColor #EFF5EE
+skinparam usecaseBorderColor #43735D
+skinparam arrowColor #526C60
+actor Диспетчер as Desk
+actor "Служба печати\nWindows" as Win
+rectangle "РемБюро / настольное рабочее место" {
+  usecase "Войти в мастерскую" as Login
+  usecase "Посмотреть показатели" as Dash
+  usecase "Вести реестр техники" as Registry
+  usecase "Импортировать CSV" as Import
+  usecase "Проверить серийный номер" as Unique
+  usecase "Принять заявку" as Intake
+  usecase "Оформить гарантийный случай" as Warranty
+  usecase "Назначить мастера" as Assign
+  usecase "Проверить загрузку" as Load
+  usecase "Заполнить протокол" as Protocol
+  usecase "Списать запчасть" as UsePart
+  usecase "Оприходовать детали" as Receive
+  usecase "Изменить статус" as Stage
+  usecase "Записать основание" as Trace
+  usecase "Просмотреть календарь" as Calendar
+  usecase "Проверить сигналы" as Monitor
+  usecase "Экспортировать отчёт" as Report
+  usecase "Напечатать карточку" as Print
+}
+Desk -- Login
+Desk -- Dash
+Desk -- Registry
+Desk -- Import
+Desk -- Intake
+Desk -- Assign
+Desk -- Protocol
+Desk -- Receive
+Desk -- Stage
+Desk -- Calendar
+Desk -- Monitor
+Desk -- Report
+Desk -- Print
+Registry ..> Unique : <<include>>\nпри сохранении
+Import ..> Unique : <<include>>
+Warranty ..> Intake : <<extend>>\n[действует гарантия]
+Assign ..> Load : <<include>>
+UsePart ..> Protocol : <<extend>>\n[нужна деталь]
+Stage ..> Trace : <<include>>
+Win -- Print
+@enduml

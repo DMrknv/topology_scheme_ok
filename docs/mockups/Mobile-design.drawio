@@ -1,0 +1,304 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="01 · Вход техника" id="page-1">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1040" pageHeight="700" grid="0" guides="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="РЕМБЮРО   /   ПРОЕКТНАЯ ДОКУМЕНТАЦИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="11" width="610" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Вход техника" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Проектное приложение к § 8   /   макет будущего Android-клиента. В текущем выпуске реализован только Desktop." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="П / 01" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="905" y="24" width="104" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#193C34;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="76" y="130" width="291" height="517" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="РЕМБЮРО   /   ТЕХНИК" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Вход техника" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="102" y="207" width="242" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="ЗАДАЧА БУДУЩЕГО ЭКРАНА" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="149" width="555" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Проверить учётные данные мастера и сохранить сеанс." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="185" width="550" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="ПОВЕДЕНИЕ ДЛЯ ПРОЕКТИРОВАНИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="290" width="550" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="При первом входе нужна сеть; повторный вход использует сохранённый сеанс. При истечении токена нужен повторный вход." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="327" width="550" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Статус: только проектный макет. APK, серверная авторизация и мобильная синхронизация не входят в desktop-поставку." style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="426" y="504" width="543" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="E-mail" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="276" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Пароль   ••••••••" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="327" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Войти" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#246553;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="398" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Область ошибки или запроса повторного входа" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="459" width="236" height="53" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 · Мои заявки" id="page-2">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1040" pageHeight="700" grid="0" guides="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="РЕМБЮРО   /   ПРОЕКТНАЯ ДОКУМЕНТАЦИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="11" width="610" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Мои заявки" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Проектное приложение к § 8   /   макет будущего Android-клиента. В текущем выпуске реализован только Desktop." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="П / 02" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="905" y="24" width="104" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#193C34;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="76" y="130" width="291" height="517" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="РЕМБЮРО   /   ТЕХНИК" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Мои заявки" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="102" y="207" width="242" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="ЗАДАЧА БУДУЩЕГО ЭКРАНА" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="149" width="555" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Получить только назначения вошедшего мастера, выбрать ближайший срок." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="185" width="550" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="ПОВЕДЕНИЕ ДЛЯ ПРОЕКТИРОВАНИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="290" width="550" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Без сети показывается последнее состояние. Жест обновления инициирует запрос; время синхронизации всегда видно." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="327" width="550" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Статус: только проектный макет. APK, серверная авторизация и мобильная синхронизация не входят в desktop-поставку." style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="426" y="504" width="543" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Последняя синхронизация: 09:40" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="249" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="ЗН-0021   /   срочно&#10;Не сливает воду · срок сегодня" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#246553;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="304" width="236" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="ЗН-0025   /   в ремонте&#10;Кофемашина · срок завтра" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="382" width="236" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Обновить список" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="502" width="236" height="37" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 · Карточка выезда" id="page-3">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1040" pageHeight="700" grid="0" guides="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="РЕМБЮРО   /   ПРОЕКТНАЯ ДОКУМЕНТАЦИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="11" width="610" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Карточка выезда" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Проектное приложение к § 8   /   макет будущего Android-клиента. В текущем выпуске реализован только Desktop." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="П / 03" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="905" y="24" width="104" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#193C34;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="76" y="130" width="291" height="517" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="РЕМБЮРО   /   ТЕХНИК" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Карточка выезда" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="102" y="207" width="242" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="ЗАДАЧА БУДУЩЕГО ЭКРАНА" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="149" width="555" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Уточнить мастерскую, адрес и неисправность, принять или отклонить задание." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="185" width="550" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="ПОВЕДЕНИЕ ДЛЯ ПРОЕКТИРОВАНИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="290" width="550" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Ответ без сети сохраняется в очереди. Отказ требует причины; конфликт разрешается по ответу сервера с уведомлением." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="327" width="550" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Статус: только проектный макет. APK, серверная авторизация и мобильная синхронизация не входят в desktop-поставку." style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="426" y="504" width="543" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="ЗН-0021   /   Линия М 30" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="261" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Северная · адрес мастерской&#10;Дефект: не сливает воду" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="312" width="236" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Принять" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#246553;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="398" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Отклонить с причиной" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="445" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Открыть протокол" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="492" width="236" height="37" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="04 · Протокол осмотра" id="page-4">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1040" pageHeight="700" grid="0" guides="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="РЕМБЮРО   /   ПРОЕКТНАЯ ДОКУМЕНТАЦИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="11" width="610" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Протокол осмотра" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Проектное приложение к § 8   /   макет будущего Android-клиента. В текущем выпуске реализован только Desktop." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="П / 04" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="905" y="24" width="104" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#193C34;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="76" y="130" width="291" height="517" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="РЕМБЮРО   /   ТЕХНИК" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Протокол осмотра" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="102" y="207" width="242" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="ЗАДАЧА БУДУЩЕГО ЭКРАНА" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="149" width="555" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Зафиксировать диагноз, чек-лист, работы, фото и подпись." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="185" width="550" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="ПОВЕДЕНИЕ ДЛЯ ПРОЕКТИРОВАНИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="290" width="550" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Черновик остаётся на устройстве. Протокол можно сохранить в PDF; передача результата ждёт сети." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="327" width="550" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Статус: только проектный макет. APK, серверная авторизация и мобильная синхронизация не входят в desktop-поставку." style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="426" y="504" width="543" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="☑  Внешний осмотр&#10;□  Контрольный запуск" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="256" width="236" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Диагноз и выполненные работы" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="326" width="236" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Прикрепить фото" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="397" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Поле подписи" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="447" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Сохранить PDF" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#246553;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="501" width="236" height="37" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="05 · Архив протоколов" id="page-5">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1040" pageHeight="700" grid="0" guides="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="РЕМБЮРО   /   ПРОЕКТНАЯ ДОКУМЕНТАЦИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="11" width="610" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Архив протоколов" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Проектное приложение к § 8   /   макет будущего Android-клиента. В текущем выпуске реализован только Desktop." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="П / 05" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="905" y="24" width="104" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#193C34;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="76" y="130" width="291" height="517" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="РЕМБЮРО   /   ТЕХНИК" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="88" y="156" width="267" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Архив протоколов" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="102" y="207" width="242" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="ЗАДАЧА БУДУЩЕГО ЭКРАНА" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="149" width="555" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Найти сохранённый PDF и открыть его на устройстве." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="185" width="550" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="ПОВЕДЕНИЕ ДЛЯ ПРОЕКТИРОВАНИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="290" width="550" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Открытие локального PDF не требует сети; передача в совместимый просмотрщик через FileProvider." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="424" y="327" width="550" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Статус: только проектный макет. APK, серверная авторизация и мобильная синхронизация не входят в desktop-поставку." style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="426" y="504" width="543" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Поиск по номеру заказа" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="256" width="236" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="ЗН-0021   /   протокол.pdf&#10;Сохранено на устройстве" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#246553;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="316" width="236" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="ЗН-0018   /   протокол.pdf&#10;Сохранено на устройстве" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="396" width="236" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Открыть выбранный PDF" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="103" y="503" width="236" height="37" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
