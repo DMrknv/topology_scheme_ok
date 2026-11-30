@@ -2,6 +2,12 @@
 
 Отдельное устанавливаемое приложение для чтения документации и обучения. Атлас не подключается к данным Windows-профиля, не отправляет заявки и не изменяет desktop-выпуск. Сервер API, учётная запись и внешние CDN не нужны.
 
+## Сайт в интернете
+
+Адрес атласа на GitHub Pages: **[dmrknv.github.io/topology_scheme_ok/](https://dmrknv.github.io/topology_scheme_ok/)**. На компьютере или телефоне откройте эту ссылку в браузере. Для показа не нужно скачивать архив или запускать EXE.
+
+Для первой публикации владелец репозитория выбирает **[Settings → Pages](https://github.com/DMrknv/topology_scheme_ok/settings/pages) → Build and deployment → Source: GitHub Actions**. При изменениях в `main` workflow **[Atlas · PWA](https://github.com/DMrknv/topology_scheme_ok/actions/workflows/atlas.yml)** проверяет и публикует **только содержимое `pwa/dist/`**. После публикации он запрашивает главную страницу и каталог по HTTPS и сверяет контрольную сумму доступного посетителям `sw.js` со сборкой. В pull request сайт не обновляется. Если Pages включили уже после слияния, откройте этот workflow и выберите **Run workflow → main → Run workflow**. Адрес опубликованной версии появляется в окружении `github-pages`.
+
 ## Запуск готового архива
 
 Распакуйте `RemBuro-Atlas-PWA.zip` в отдельную папку. В ней на одном уровне должны находиться `index.html`, `sw.js`, `assets/` и `library/`. Содержимое готово для статического HTTPS-хостинга. Для просмотра на своём компьютере, например, при установленном Python 3:
