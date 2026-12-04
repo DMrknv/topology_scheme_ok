@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" compressed="false">
-  <diagram name="01 · Вход диспетчера" id="page-1">
+  <diagram name="01 · Вход сотрудника" id="page-1">
     <mxGraphModel page="1" pageScale="1" pageWidth="1040" pageHeight="700" grid="0" guides="1">
       <root>
         <mxCell id="0" />
@@ -8,10 +8,10 @@
         <mxCell id="2" value="РЕМБЮРО   /   ПРОЕКТНАЯ ДОКУМЕНТАЦИЯ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="11" width="610" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="3" value="Вход диспетчера" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="3" value="Вход сотрудника" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 01" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -20,7 +20,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="СЦЕНАРИЙ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -29,7 +29,7 @@
         <mxCell id="9" value="КОНТРОЛЬ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="528" y="599" width="470" height="21" as="geometry" />
         </mxCell>
-        <mxCell id="10" value="Оператор вводит учебные e-mail и пароль; при необходимости запоминает сеанс." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="10" value="Сотрудник вводит личные e-mail и пароль; роль выдаёт сервер." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="31" y="623" width="470" height="52" as="geometry" />
         </mxCell>
         <mxCell id="11" value="Неверный пароль не открывает обзор. Ошибка видна рядом с формой, пароль не сохраняется." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -44,16 +44,16 @@
         <mxCell id="14" value="От приёмки&#10;до выдачи." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=36;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="61" y="255" width="342" height="115" as="geometry" />
         </mxCell>
-        <mxCell id="15" value="Локальное рабочее место мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="15" value="Серверное рабочее место мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="61" y="418" width="330" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="16" value="Вход диспетчера" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=24;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="16" value="Вход сотрудника" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=24;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="516" y="174" width="415" height="49" as="geometry" />
         </mxCell>
         <mxCell id="17" value="E-mail" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="516" y="242" width="400" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="18" value="desk@remburo.test" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="18" value="Ваш рабочий e-mail" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="516" y="270" width="415" height="34" as="geometry" />
         </mxCell>
         <mxCell id="19" value="Пароль" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -62,13 +62,13 @@
         <mxCell id="20" value="••••••••••" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="516" y="343" width="415" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="21" value="□   Запомнить вход на 12 часов" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="21" value="Роль определяет сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="516" y="391" width="390" height="26" as="geometry" />
         </mxCell>
         <mxCell id="22" value="Войти в мастерскую" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=#246553;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="516" y="436" width="415" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="23" value="Демо-доступ / место для сообщения об ошибке" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="23" value="Менеджер или дежурный · вход по HTTPS" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="516" y="486" width="404" height="43" as="geometry" />
         </mxCell>
       </root>
@@ -85,7 +85,7 @@
         <mxCell id="3" value="Обзор мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 02" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -94,7 +94,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -133,7 +133,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Обзор мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -184,10 +184,10 @@
         <mxCell id="36" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="795" y="225" width="181" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="37" value="Выручка месяца" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="37" value="Мастера в графике" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="804" y="233" width="162" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="38" value="Σ выданных" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="38" value="3" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;fontColor=#246553;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="804" y="255" width="162" height="31" as="geometry" />
         </mxCell>
         <mxCell id="39" value="Сигналы: просроченные заявки   /   детали на минимуме     →     Монитор" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -261,7 +261,7 @@
         <mxCell id="3" value="Реестр техники" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 03" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -270,7 +270,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -309,7 +309,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Реестр техники" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -440,7 +440,7 @@
         <mxCell id="3" value="Карточка техники" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 04" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -449,7 +449,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -488,7 +488,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Карточка техники" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -574,7 +574,7 @@
         <mxCell id="3" value="Заявки на ремонт" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 05" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -583,7 +583,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -622,7 +622,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Заявки на ремонт" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -744,7 +744,7 @@
         <mxCell id="3" value="Карточка заявки" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 06" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -753,7 +753,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -792,7 +792,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Карточка заявки" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -878,7 +878,7 @@
         <mxCell id="3" value="График работ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 07" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -887,7 +887,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -926,7 +926,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="График работ" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1021,7 +1021,7 @@
         <mxCell id="3" value="Календарь сроков" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 08" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1030,7 +1030,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -1069,7 +1069,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Календарь сроков" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1284,7 +1284,7 @@
         <mxCell id="3" value="Склад запчастей" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 09" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1293,7 +1293,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -1332,7 +1332,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Склад запчастей" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1463,7 +1463,7 @@
         <mxCell id="3" value="Импорт реестра" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 10" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1472,7 +1472,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -1511,7 +1511,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Импорт реестра" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1594,7 +1594,7 @@
         <mxCell id="3" value="Монитор мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 11" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1603,7 +1603,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -1642,7 +1642,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Монитор мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1743,7 +1743,7 @@
         <mxCell id="3" value="Отчёты мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=29;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="35" width="860" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="4" value="Проектный макет Desktop   /   расположение данных, действий и обратной связи; условные данные иллюстрации, не снимок приложения." style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="26" y="78" width="950" height="22" as="geometry" />
         </mxCell>
         <mxCell id="5" value="М / 12" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=14;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=none;spacing=3;" parent="1" vertex="1">
@@ -1752,7 +1752,7 @@
         <mxCell id="6" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#FFFFFF;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="468" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="▣   РемБюро     /     Рабочее место диспетчера" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
+        <mxCell id="7" value="▣   РемБюро     /     Сервисная мастерская" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=1;fontColor=#193C34;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="30" y="114" width="980" height="26" as="geometry" />
         </mxCell>
         <mxCell id="8" value="" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=13;fontStyle=0;fontColor=#193C34;fillColor=#F6F8F4;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
@@ -1791,7 +1791,7 @@
         <mxCell id="19" value="Отчёты" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=12;fontStyle=1;fontColor=#246553;fillColor=#EAF1EB;strokeColor=#BCCDC2;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="40" y="467" width="146" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="Диспетчер  /  локально" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
+        <mxCell id="20" value="Менеджер  /  сервер" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=11;fontStyle=0;fontColor=#536B61;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">
           <mxGeometry x="42" y="536" width="140" height="28" as="geometry" />
         </mxCell>
         <mxCell id="21" value="Отчёты мастерской" style="rounded=0;arcSize=5;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=23;fontStyle=1;fontColor=#193C34;fillColor=none;strokeColor=none;spacing=3;" parent="1" vertex="1">

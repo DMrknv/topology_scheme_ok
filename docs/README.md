@@ -1,6 +1,6 @@
 # Документация практики · вариант 4
 
-Для просмотра достаточно [общего PDF с закладками](RemBuro-Desktop.pdf). Первые разделы — требования, архитектура, критерии и приёмка; далее — модели и проектные макеты. Материалы этапа отличаются по статусу: поведение **Desktop реализовано**, серверная ER и приложение с эскизами Mobile — **проект**.
+[Руководство рабочего выпуска (PDF)](RemBuro-Desktop.pdf) описывает MySQL, серверную проверку двух ролей и настольные экраны. Для развёртывания начните с [инструкции хостинга](../database/README.md), затем выполните [приёмку](acceptance.md). Иллюстративные значения в макетах не загружаются в БД. Mobile — только эскизы.
 
 | Материал | Редактируемый источник | Экспорт |
 |---|---|---|
@@ -10,7 +10,7 @@
 | UML Use Case, 18 вариантов использования | [use-case.puml](diagrams/use-case.puml) | [PNG](diagrams/use-case.png) |
 | UML Activity со сквозным процессом | [activity.puml](diagrams/activity.puml) | [PNG](diagrams/activity.png) |
 | IDEF0, контекст и декомпозиция на пять функций | [IDEF0.drawio](diagrams/IDEF0.drawio) | [PDF, 2 листа](diagrams/IDEF0.pdf) |
-| Целевая ER, 18 таблиц, нотация «воронья лапка» | [er.puml](diagrams/er.puml) | [PNG](diagrams/er.png) |
+| Рабочая ER, 20 таблиц, нотация «воронья лапка» | [er.puml](diagrams/er.puml) | [PNG](diagrams/er.png) |
 | 12 экранов Desktop | [Desktop.drawio](mockups/Desktop.drawio) | [PDF макетов](mockups/Desktop.pdf) |
 | Приложение к § 8: 5 эскизов будущего Mobile | [Mobile-design.drawio](mockups/Mobile-design.drawio) | [PDF эскизов](mockups/Mobile-design.pdf) |
 

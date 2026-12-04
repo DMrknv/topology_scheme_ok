@@ -328,12 +328,14 @@ export default function Guide({ id }) {
     <>
       <PageIntro
         over="Модуль 03 / Интерактивное руководство"
-        title="Путь диспетчера"
+        title="Путь сотрудника"
         description="Один гарантийный ремонт от приёмки до отчёта. Разберите действия в Desktop и проверьте себя на каждом шаге."
       />
       <GuideTabs />
       <div className="training-cover">
-        <div className="training-mark">{complete ? <BadgeCheck size={38} /> : <Route size={38} />}</div>
+        <div className="training-mark">
+          {complete ? <BadgeCheck size={38} /> : <Route size={38} />}
+        </div>
         <div>
           <span className="eyebrow">{complete ? 'МАРШРУТ ЗАВЕРШЁН' : 'УЧЕБНЫЙ МАРШРУТ'}</span>
           <h2>{complete ? 'Все семь шагов пройдены' : 'Гарантийный ремонт RB-41014'}</h2>
@@ -353,7 +355,11 @@ export default function Guide({ id }) {
               className="button dark"
               href={complete ? '#/docs/docs/acceptance.md' : '#/guide/' + (done + 1)}
             >
-              {complete ? 'Открыть чек-лист' : done ? 'Продолжить практикум' : 'Начать с первого шага'}
+              {complete
+                ? 'Открыть чек-лист'
+                : done
+                  ? 'Продолжить практикум'
+                  : 'Начать с первого шага'}
               <ArrowRight size={15} />
             </a>
             {done > 0 && <ResetGuide />}

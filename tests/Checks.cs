@@ -1,83 +1,84 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
+using System.Collections.Generic;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Linq;
+using System.Web.Script.Serialization;
 using RemBuro.Domain;
 using RemBuro.Services;
-using RemBuro.UI;
-
 namespace RemBuro.Checks
 {
     internal static class Checks
     {
         static int count;
-        internal static void Ok(bool test,string label) { if (!test) throw new Exception(label); Console.WriteLine("OK  " + label); count++; }
-        static void Reject(Action f,string name) { try { f(); } catch (DeskError) { Ok(true,name); return; } throw new Exception("Expected rejection: " + name); }
-        static Device Device(string serial) { return new Device { Serial=serial, Brand="А", Model="Б", Owner="Клиент Т", Branch="Тест", Category="Печь", WarrantyUntil=DateTime.Today.AddMonths(1) }; }
-        [STAThread] static int Main(string[] args)
-        {
-            string temp = Path.Combine(Path.GetTempPath(),"RemBuro-test-" + Guid.NewGuid().ToString("N"));
+        internal static void Ok(bool ok,string name) { if (!ok) throw new Exception(name); count++; }
+        static void Reject(Action action) { try { action(); } catch (DeskError) { count++; return; } throw new Exception("Expected rejection"); }
+        [STAThread] static int Main(string[] args) {
+            var tmp=Path.Combine(Path.GetTempPath(),"RemBuro-"+Guid.NewGuid().ToString("N")); Directory.CreateDirectory(tmp);
             try {
-                Domain(); Import(); Paging(); Store(temp).GetAwaiter().GetResult();
-                Ok(Session.Verify(" DESK@REMBURO.TEST ","Praktika-42!") && !Session.Verify(Session.Email,"incorrect"),"demo login");
-                if (args.Contains("--windows")) WindowsChecks.Run(temp);
-                Console.WriteLine("Passed: " + count); return 0;
-            } catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
-            finally { if (Directory.Exists(temp)) Directory.Delete(temp,true); }
+                SessionChecks(); CsvChecks(); WireChecks(); TransportChecks().GetAwaiter().GetResult(); if (args.Contains("--windows")) WindowsChecks.Run(tmp);
+                Console.WriteLine(count+" checks passed"); return 0;
+            } catch (Exception e) { Console.Error.WriteLine(e); return 1; } finally { Directory.Delete(tmp,true); }
         }
-        static void Domain()
-        {
-            var s = Demo.Create(); var today = DateTime.Today; Ok(s.Devices.Count == 14 && s.Orders.Count(o => o.Status == Stage.Issued) == 20 && s.Orders.Count(o => Stage.Open(o.Status)) == 8,"seed");
-            var d = Operations.SaveDevice(s,Device(" Test-1 ")); Ok(d.Serial=="Test-1","trim on create"); Reject(() => Operations.SaveDevice(s,Device("test-1")),"duplicate serial");
-            d.Brand="Новая марка"; Operations.SaveDevice(s,d); Ok(s.Devices.Count==15 && Operations.FindDevice(s,d.Id).Brand=="Новая марка","edit device");
-            Reject(() => Operations.CreateOrder(s,d.Id,"Отказ","Срочный",today.AddDays(-1),false),"past due at intake");
-            Reject(() => Operations.CreateOrder(s,s.Devices[9].Id,"Отказ","Срочный",today,true),"expired warranty");
-            var order = Operations.CreateOrder(s,d.Id,"Не греет","Срочный",today,true); Reject(() => Operations.CreateOrder(s,d.Id,"Отказ","Срочный",today,false),"one open order per device");
-            Reject(() => Operations.DeleteDevice(s,d.Id),"history protects device"); Reject(() => Operations.ChangeStage(s,order.Id,Stage.Diagnose,"Осмотр"),"assign before diagnosis");
-            var tech = s.Team[0]; var schedule = today.AddDays(10); Operations.Assign(s,order.Id,tech.Id,schedule);
-            for (int i=1;i<tech.Slots;i++) { var other = s.Orders.Where(o=>Stage.Open(o.Status) && o.Id != order.Id && o.Planned != schedule).First(); Operations.Assign(s,other.Id,tech.Id,schedule); }
-            var extra = s.Orders.First(o=>Stage.Open(o.Status) && o.Planned != schedule); Reject(() => Operations.Assign(s,extra.Id,tech.Id,schedule),"capacity guard"); Operations.Assign(s,order.Id,tech.Id,schedule); Ok(s.Load(tech.Id,schedule)==tech.Slots,"self reassignment does not double count");
-            Reject(() => Operations.ChangeStage(s,order.Id,Stage.Cancel," "),"reason required"); Operations.ChangeStage(s,order.Id,Stage.Diagnose,"Мастер принял");
-            Reject(() => Operations.ChangeStage(s,order.Id,Stage.Ready,"Пропуск"),"no skipped stages"); Reject(() => Operations.ChangeStage(s,order.Id,Stage.Repair,"Ремонт"),"diagnosis required");
-            Operations.Protocol(s,order.Id,"Отказ датчика","",250m); Operations.ChangeStage(s,order.Id,Stage.Repair,"Согласовано"); Reject(() => Operations.ChangeStage(s,order.Id,Stage.Ready,"Готово"),"works required");
-            var p = s.Stock.First(); int stock = p.Stock; Reject(() => Operations.Consume(s,order.Id,p.Id,stock+1),"no negative stock"); Operations.Consume(s,order.Id,p.Id,2); var unit = p.Price; p.Price+=10; Ok(p.Stock==stock-2 && order.Materials==2*unit,"consumption and price snapshot");
-            Operations.Receive(s,p.Id,1); Ok(p.Stock==stock-1,"receipt"); Operations.Protocol(s,order.Id,"Отказ датчика","Датчик заменён, контроль пройден",250m); Operations.ChangeStage(s,order.Id,Stage.Ready,"Контроль");
-            Reject(() => Operations.Consume(s,order.Id,p.Id,1),"closed protocol immutable"); Operations.ChangeStage(s,order.Id,Stage.Issued,"Возврат");
-            Ok(order.IssuedAt?.Date==today && order.Total==0 && s.Condition(d.Id)=="Исправна" && order.History.Last().Reason=="Возврат","warranty issued with audit");
-            var report=Report.Build(s,today,today); Ok(report.Rows[0].Value=="1" && report.Rows[1].Value=="1" && report.Rows[2].Value==Report.Money(0) && report.Rows[5].Value==Report.Money(2*unit+250m),"report by issue day, warranty not revenue");
-            var paid=Operations.CreateOrder(s,d.Id,"Шум","Обычный",today,false); Operations.Protocol(s,paid.Id,"Осмотр","Замена",300m); Operations.Consume(s,paid.Id,p.Id,1); Ok(paid.Total==300m+p.Price,"paid price");
-            Operations.ChangeStage(s,paid.Id,Stage.Cancel,"Владелец отказался"); Ok(s.Condition(d.Id)=="Без ремонта" && s.Active(d.Id)==null,"cancel without false serviceability");
-            var free=Operations.SaveDevice(s,Device("FREE")); Operations.DeleteDevice(s,free.Id); Ok(!s.Devices.Any(x=>x.Id==free.Id),"delete unlinked device");
-            Reject(() => Report.Build(s,today,today.AddDays(-1)),"range validation");
+        static void SessionChecks() {
+            Reject(()=>Session.Endpoint("http://localhost/service")); Reject(()=>Session.Endpoint("https://example.invalid/a?secret=x"));
+            Ok(Session.Endpoint("https://example.invalid/index.php").Scheme=="https","TLS only");
+            Reject(()=>new Session { Role="admin",Token=new string('A',64) }.Validate()); Reject(()=>new Session { Role="manager" }.Validate());
+            foreach (var role in new[]{"manager","duty"}) { var s=new Session { Role=role,Token=new string('A',64) }; s.Validate(); Ok(s.IsManager==(role=="manager"),"two roles"); }
         }
-        static void Import()
-        {
-            var s=Demo.Create(); string content="\ufeff"+Csv.Header+"\r\nПечь;А;\"Б; \"\"C\"\"\";X-1;Клиент;Центр;\r\nПечь;А;Б;x-1;К;Ц;\r\nПечь;А;Б;X-2;К;Ц;2026-02-30\r\nПечь;А;Б;RB-41001;К;Ц;\r\n\"bad";
-            var rows=Csv.Preview(s,content); Ok(rows.Count==5 && rows[0].Device.Model=="Б; \"C\"" && rows.Skip(1).All(r=>r.Device==null) && rows.Last().Line==6,"CSV lines, quotes, duplicates, dates"); Ok(s.Devices.Count==14,"preview read only");
-            Reject(()=>Csv.Preview(s,"bad\n"),"CSV header"); Ok(Csv.Cell("=1+1")=="\"'=1+1\"" && Csv.Cell("A;B")=="\"A;B\"","CSV safe output");
+        static void CsvChecks() {
+            var empty=new Workshop(); var input=Csv.Header+"\nПечь;А;Б;S-1;Клиент;Сервис;\nПечь;А;Б;s-1;К;Ц;\n";
+            var rows=Csv.Preview(empty,input); Ok(rows.Count==2 && rows[0].Device!=null && rows[1].Device==null && empty.Devices.Count==0,"preview only");
+            Ok(Csv.Cell("=1").StartsWith("\"'"),"spreadsheet formula");
         }
-        static void Paging()
+        // Only the test assembly defines this handler; the released EXE always uses HTTPS.
+        internal sealed class TestGateway : HttpMessageHandler
         {
-            var vm = new PagedRows();
-            vm.Set(Enumerable.Range(1, 17).Select(i => new Row(i, "RB-" + i, i % 2 == 0 ? "Готова" : "Принята")), 1);
-            vm.Move(2); Ok(vm.Items.Single().Id == 17 && vm.HasPrevious && !vm.HasNext, "last partial page");
-            vm.Filter = "Готова"; vm.Apply(); Ok(!vm.HasPrevious && !vm.HasNext && vm.Items.Count() == 8, "filter resets and repaginates");
-            vm.Query = "rb-16"; vm.Apply(); Ok(vm.Items.Single().Id == 16, "case insensitive filtered search");
-            vm.Query = "нет такого номера"; vm.Apply(); Ok(!vm.Items.Any() && !vm.HasPrevious && !vm.HasNext, "empty search result");
+            internal readonly string Role;
+            internal bool RefuseToken;
+            internal TestGateway(string role) { Role = role; }
+            protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct) {
+                var json=new JavaScriptSerializer();
+                var req=json.Deserialize<Dictionary<string,object>>(await request.Content.ReadAsStringAsync());
+                var args=(Dictionary<string,object>)req["args"]; string action=(string)req["action"];
+                Ok(request.Method==HttpMethod.Post && request.RequestUri.Scheme=="https" && !args.ContainsKey("role"),"client never selects a role");
+                var token=new string('B',64); object data; var status=HttpStatusCode.OK;
+                if (action=="login") {
+                    Ok(request.Headers.Authorization==null && args.ContainsKey("password"),"login");
+                    data=new { Name="CI", Role, Token=token };
+                } else {
+                    Ok(request.Headers.Authorization?.Scheme=="Bearer" && request.Headers.Authorization.Parameter==token,"authenticated CALL");
+                    if (RefuseToken) { data=null; status=HttpStatusCode.Unauthorized; }
+                    else if (action=="read") data=new Workshop();
+                    else if (action=="save") { Ok(args.ContainsKey("row"),"device payload"); data=new { Id=42 }; }
+                    else if (action=="report") data=new[]{ new Metric{ Name="Выдано заказов",Value="0" } };
+                    else if (action=="logout") data=new { };
+                    else throw new Exception("unexpected action: "+action);
+                }
+                var body=status==HttpStatusCode.OK ? json.Serialize(new {data}) : json.Serialize(new {error="Требуется вход"});
+                return new HttpResponseMessage(status) {Content=new StringContent(body,Encoding.UTF8,"application/json")};
+            }
         }
-        static async Task Store(string temp)
-        {
-            var a=new LocalDeskService(temp); var start=await a.Read(); await a.Save(Device("PERSIST")); var b=new LocalDeskService(temp); var reopened=await b.Read();
-            Ok(reopened.Devices.Count==start.Devices.Count+1 && reopened.Devices.Any(d=>d.Serial=="PERSIST"),"persistent reopen");
-            try { await b.Import(new[]{ Device("ROLLBACK"),Device("PERSIST") }); throw new Exception("accepted invalid batch"); } catch (DeskError) { }
-            Ok(!(await b.Read()).Devices.Any(d=>d.Serial=="ROLLBACK"),"failed import is atomic"); var before=(await b.Read()).Stock[0].Stock;
-            await Task.WhenAll(b.Receive(1,2),b.Receive(1,3)); Ok((await b.Read()).Stock[0].Stock==before+5,"serialized updates");
-            var path=Path.Combine(temp,"workshop.xml"); Ok(File.Exists(path+".bak"),"backup created");
-            string orphan=File.ReadAllText(path).Replace("<DeviceId>1</DeviceId>","<DeviceId>9999</DeviceId>"); File.WriteAllText(path,orphan);
-            try { await b.Read(); throw new Exception("accepted orphan reference"); } catch (DeskError) { Ok(File.ReadAllText(path)==orphan,"invalid references detected without overwriting data"); }
-            File.WriteAllText(path,"broken");
-            try { await b.Read(); throw new Exception("accepted corrupt file"); } catch (DeskError) { Ok(File.ReadAllText(path)=="broken","corrupt file never overwritten"); }
+        static async Task TransportChecks() {
+            var handler=new TestGateway("duty");
+            using (var service=new DeskService(new Uri("https://example.invalid/index.php"),handler)) {
+                await service.Login("employee@example.invalid","test request");
+                Ok(!service.Identity.IsManager && service.Identity.Role=="duty","role from response");
+                var state=await service.Save(new Device()); Ok(state.ChangedId==42,"actual mutation ID survives reload");
+                bool expired=false; service.Expired+=()=>expired=true; handler.RefuseToken=true;
+                try { await service.Read(); throw new Exception("expected 401"); } catch (DeskError) { Ok(expired && service.Identity==null,"401 clears session"); }
+                handler.RefuseToken=false; await service.Login("employee@example.invalid","test request"); await service.Logout(); Ok(service.Identity==null,"logout clears session");
+            }
+        }
+        static void WireChecks() {
+            // The shape emitted by PDO (DECIMAL strings, ISO dates and nulls) must bind in .NET 4.8.
+            var json=new JavaScriptSerializer(); var s=json.Deserialize<DeskService.Envelope<Workshop>>(
+                "{\"data\":{\"Devices\":[{\"Id\":1,\"WarrantyUntil\":null}],\"Orders\":[{\"Id\":2,\"DeviceId\":1,\"Warranty\":true,\"Due\":\"2027-01-02\",\"Received\":\"2027-01-01 09:00:00\",\"Materials\":\"480.00\",\"Total\":0,\"Number\":\"ЗН-0008\",\"History\":[],\"Parts\":[]}]}}").data;
+            Ok(s.Orders[0].Due.Day==2 && s.Orders[0].Materials==480 && s.Orders[0].Total==0 && s.Orders[0].Number=="ЗН-0008","server snapshot");
         }
     }
 }

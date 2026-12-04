@@ -7,6 +7,20 @@
 *.tmp
 __pycache__/
 .env
+.env.*
 /pwa/node_modules/
 /pwa/dist/
 /release/RemBuro-Atlas-PWA.zip
+
+# Superseded standalone kit
+/release/RemBuro-Database.zip
+
+# Local database backups (never part of the atlas)
+/database/*.dump
+/database/backups/
+remburo-backup.sql
+
+# Hosting secrets (never package server/private wholesale)
+/server/private/config.local.php
+*.pem
+*.key

@@ -1,0 +1,48 @@
+name: Workshop · MySQL and gateway
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    env:
+      MYSQL_PWD: root # ephemeral runner only
+      REMBURO_TEST_SOCKET: /var/run/mysqld/mysqld.sock
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start native MySQL 8.0
+        run: |
+          sudo systemctl start mysql
+          mysql -uroot -NBe 'SELECT VERSION()' | grep -E '^8\.0\.'
+          php -r 'exit(extension_loaded("pdo_mysql") ? 0 : 1);' || (sudo apt-get update && sudo apt-get install -y php-mysql)
+      - name: Install production SQL into an isolated empty schema
+        run: |
+          cat database/schema.sql database/procedures.sql | cmp - release/RemBuro-MySQL8.sql
+          mysql -uroot -e 'CREATE DATABASE rb_integration'
+          sed 's/USE `dhotcenkov_prakt`/USE `rb_integration`/' release/RemBuro-MySQL8.sql | mysql -uroot
+          sed 's/USE `dhotcenkov_prakt`/USE `rb_integration`/' database/verify.sql | mysql -uroot
+      - name: Check credentials, both roles and repair transactions
+        run: |
+          for f in server/private/*.php server/public/*.php; do php -l "$f"; done
+          php tests/gateway.php
+      - name: A second install must stop without changing the existing orders
+        run: |
+          before=$(mysql -uroot rb_integration -NBe 'SELECT COUNT(*) FROM work_orders')
+          if sed 's/USE `dhotcenkov_prakt`/USE `rb_integration`/' release/RemBuro-MySQL8.sql | mysql -uroot 2>"$RUNNER_TEMP/guard.log"; then exit 1; fi
+          grep -F '3819' "$RUNNER_TEMP/guard.log"
+          test "$before" = "$(mysql -uroot rb_integration -NBe 'SELECT COUNT(*) FROM work_orders')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RemBuro-Server
+          path: |
+            release/RemBuro-MySQL8.sql
+            database/README.md
+            database/verify.sql
+            server/public/index.php
+            server/private/database.php
+            server/private/gateway.php
+            server/private/create-user.php
+            server/private/config.example.php

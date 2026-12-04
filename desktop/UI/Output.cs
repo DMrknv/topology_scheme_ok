@@ -29,7 +29,7 @@ namespace RemBuro.UI
         }
         internal static Task PrintDevice(Workshop s, Device d)
         {
-            var lines = new List<string> { d.Category + " · " + d.Caption, "Серийный №: " + d.Serial, "Владелец: " + d.Owner, "Мастерская: " + d.Branch, "Гарантия по: " + Day(d.WarrantyUntil), "Состояние: " + s.Condition(d.Id), "История обслуживания:" };
+            var lines = new List<string> { d.Category + " · " + d.Caption, "Серийный №: " + d.Serial, "Владелец: " + d.Owner, "Мастерская: " + d.Branch, "Гарантия по: " + Day(d.WarrantyUntil), "Состояние: " + d.Condition, "История обслуживания:" };
             lines.AddRange(s.Orders.Where(o => o.DeviceId == d.Id).OrderByDescending(o => o.Id).Select(o => o.Number + " · " + Day(o.Received) + " · " + o.Fault + " · " + o.Status)); return Print("Карточка техники · " + d.Serial,lines);
         }
         internal static Task PrintOrder(Workshop s, Order o)
@@ -63,7 +63,7 @@ namespace RemBuro.UI
                         var ft = new FormattedText(v,Report.Russian,FlowDirection.LeftToRight,face,size,B(color),1.0); c.DrawText(ft,new Point(x,top)); };
                     text("РемБюро   /   СЕРВИС БЫТОВОЙ ТЕХНИКИ",32,25,12,Lime,true); text("Отчёт мастерской",32,50,27,"White",true); text(report.Period,32,92,13,"#D2E7D6",false);
                     int y = 151; foreach (var row in report.Rows.Skip(i*PerPage).Take(PerPage)) { text(row.Name,32,y,12,Ink,false); text(row.Value,421,y,12,Green,true); c.DrawLine(new Pen(B(Line),1),new Point(32,y+25),new Point(562,y+25)); y += 38; }
-                    text("Локальное издание  ·  " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"),32,800,10,Muted,false); text((i+1) + " / " + pages,520,800,10,Muted,true);
+                    text("РемБюро · отчёт  ·  " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"),32,800,10,Muted,false); text((i+1) + " / " + pages,520,800,10,Muted,true);
                 }
                 var bmp = new RenderTargetBitmap(W*2,H*2,192,192,PixelFormats.Pbgra32); bmp.Render(visual); var jpg = new JpegBitmapEncoder { QualityLevel = 91 }; jpg.Frames.Add(BitmapFrame.Create(bmp)); using (var ms = new MemoryStream()) { jpg.Save(ms); result.Add(ms.ToArray()); }
             } return result;
