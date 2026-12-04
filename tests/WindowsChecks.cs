@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Controls;
@@ -18,7 +19,28 @@ namespace RemBuro.Checks
                 if (child is DependencyObject) foreach (var text in Labels((DependencyObject)child)) yield return text;
             }
         }
+        // Start the actual GUI executable, not just its Window classes. No request is sent before login.
+        static void CheckLaunch(string temp) {
+            var start=new ProcessStartInfo(typeof(Shell).Assembly.Location) { UseShellExecute=false, WorkingDirectory=temp };
+            start.EnvironmentVariables["REMBURO_API_URL"]="https://example.invalid/index.php";
+            using (var process=Process.Start(start)) {
+                try {
+                    var timer=Stopwatch.StartNew();
+                    while (timer.Elapsed.TotalSeconds<20 && !process.WaitForExit(150)) {
+                        process.Refresh();
+                        if (process.MainWindowTitle=="Вход · РемБюро") { Checks.Ok(true,"standalone EXE reached login"); return; }
+                    }
+                    throw new Exception("Release EXE did not show its login window");
+                } finally {
+                    if (!process.HasExited) {
+                        process.CloseMainWindow();
+                        if (!process.WaitForExit(3000)) { process.Kill(); process.WaitForExit(); }
+                    }
+                }
+            }
+        }
         internal static void Run(string temp) {
+            CheckLaunch(temp);
             var app=new Application { ShutdownMode=ShutdownMode.OnExplicitShutdown };
             using (var s=typeof(Shell).Assembly.GetManifestResourceStream("RemBuro.Theme.xaml")) app.Resources=(ResourceDictionary)XamlReader.Load(s);
             using (var service=new DeskService(new Uri("https://example.invalid/index.php"))) {

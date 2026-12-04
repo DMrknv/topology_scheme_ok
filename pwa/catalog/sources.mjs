@@ -492,7 +492,7 @@ export const sources = [
   src(
     'tests/WindowsChecks.cs',
     T,
-    'Проверяет ресурсы WPF, окно входа и создание PDF, не обращаясь к рабочей БД.',
+    'Запускает EXE до окна входа, проверяет навигацию двух ролей и PDF, не обращаясь к рабочей БД.',
     [
       [
         'var app=new Application',
