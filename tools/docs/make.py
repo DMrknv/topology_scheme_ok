@@ -75,19 +75,19 @@ def cover(out, entries):
     c=Canvas(str(out),pagesize=A4,invariant=True)
     def txt(x,y,text,size=11,bold=False,color=INK):c.setFillColor(colors.HexColor(color));c.setFont('DeskBold' if bold else 'Desk',size);c.drawString(x,y,text)
     c.setFillColor(colors.HexColor(INK));c.rect(0,PH-351,PW,351,fill=1,stroke=0)
-    txt(40,PH-53,'Р Е М Б Ю Р О     /     Р А Б О Ч Е Е   М Е С Т О',10,True,'#C3E9AA');txt(40,PH-142,'Ремонт бытовой',35,True,'#FFFFFF');txt(40,PH-189,'техники',35,True,'#FFFFFF');txt(41,PH-236,'Настольная программа диспетчера',17,False,'#D5E9D9');txt(41,PH-299,'DESKTOP  1.0      /      WINDOWS      /      ВАРИАНТ  04',10,True,'#C3E9AA')
+    txt(40,PH-53,'Р Е М Б Ю Р О     /     Р А Б О Ч Е Е   М Е С Т О',10,True,'#C3E9AA');txt(40,PH-142,'Ремонт бытовой',35,True,'#FFFFFF');txt(40,PH-189,'техники',35,True,'#FFFFFF');txt(41,PH-236,'Менеджер и дежурный мастерской',17,False,'#D5E9D9');txt(41,PH-299,'DESKTOP  2.0      /      WINDOWS      /      ВАРИАНТ  04',10,True,'#C3E9AA')
     txt(40,PH-396,'Паспорт выпуска',21,True)
-    for i,(label,value) in enumerate([('Основание','Учебная практика · 09.02.07'),('Предмет','Диагностика, гарантийные случаи, склад запчастей'),('Решение','RemBuro.sln · C# / WPF · .NET Framework 4.8'),('Запуск','release/RemBuro.exe · локальные демонстрационные данные'),('Граница','Без сервера, SQL и мобильного приложения')]):
+    for i,(label,value) in enumerate([('Основание','Учебная практика · 09.02.07'),('Предмет','Диагностика, гарантийные случаи, склад запчастей'),('Решение','RemBuro.sln · C# / WPF · .NET Framework 4.8'),('Запуск','release/RemBuro.exe · HTTPS и личный профиль'),('Граница','Бизнес-операции в MySQL 8; сайт-атлас отдельно')]):
         y=PH-448-i*49;txt(40,y,label,10,True,GREEN);txt(144,y,value,10);c.setStrokeColor(colors.HexColor(LINE));c.line(40,y-15,PW-40,y-15)
-    txt(40,101,'КОМПЛЕКТ ДЛЯ ПРОВЕРКИ И ДЕМОНСТРАЦИИ',10,True,GREEN);txt(40,75,'Требования   /   архитектура   /   приёмка   /   диаграммы   /   макеты',10);footer(c,PW,'Настольная редакция · РемБюро','01');c.showPage()
+    txt(40,101,'РУКОВОДСТВО РАБОЧЕГО ВЫПУСКА',10,True,GREEN);txt(40,75,'Требования   /   архитектура   /   приёмка   /   диаграммы   /   макеты',10);footer(c,PW,'Настольная редакция · РемБюро','01');c.showPage()
     txt(40,PH-47,'НАВИГАЦИЯ   /   DESKTOP',9,True,GREEN);txt(40,PH-93,'Состав комплекта',24,True)
     start=3
     for i,(name,path) in enumerate(entries):
         y=PH-141-i*32;txt(40,y,name,12);c.setFont('DeskBold',11);c.drawRightString(PW-44,y,str(start));c.setStrokeColor(colors.HexColor(LINE));c.line(40,y-8,PW-40,y-8);start+=len(PdfReader(path).pages)
     txt(40,PH-473,'Запуск за пять шагов',17,True)
-    steps=['1. Windows 10/11, .NET Framework 4.8/4.8.1. Возьмите отдельный RemBuro.exe.', '2. Запустите файл из пользовательской папки. Администратор не нужен.', '3. Демо-вход: desk@remburo.test    /    Praktika-42!', '4. Откройте реестр → RB-41014 → «Принять заявку». Все данные вымышлены.', '5. Пройдите сценарий приёмки; сохраните отчёт в CSV/PDF.']
+    steps=['1. Установите SQL в пустую БД MySQL 8 на хостинге (database/README.md).','2. Опубликуйте PHP-шлюз по HTTPS, задайте секрет БД вне публичного сайта.','3. Создайте личные профили менеджера и дежурного через закрытую CLI.','4. Задайте REMBURO_API_URL в Windows и откройте RemBuro.exe.','5. Войдите с личным паролем. Менеджер заполняет справочники.']
     for i,line in enumerate(steps): txt(40,PH-509-24*i,line,10)
-    txt(40,PH-680,'Хранилище: %LOCALAPPDATA%\\RemBuro\\workshop.xml',10,True,GREEN);txt(40,PH-707,'Сборка и восстановление описаны в README.md в корне решения.',10);footer(c,PW,'В PDF доступны закладки по разделам','02');c.showPage();c.save()
+    txt(40,PH-680,'Хранилище: MySQL 8 · dhotcenkov_prakt',10,True,GREEN);txt(40,PH-707,'Подключение и резервное копирование: database/README.md.',10);footer(c,PW,'В PDF доступны закладки по разделам','02');c.showPage();c.save()
 
 
 def main():
@@ -96,13 +96,13 @@ def main():
         t=Path(temp); entries=[]
         for i,(key,title) in enumerate([('requirements','Требования к настольной версии'),('architecture','Архитектура и модель данных'),('criteria','Карта критериев задания'),('acceptance','Сценарий защиты и приёмка')],1):
             target=t/(key+'.pdf');section(DOC/(key+'.md'),target,str(i).zfill(2));entries.append((title,target))
-        for key,title,hint,land in [('use-case','UML · варианты использования','Диспетчер и служба печати Windows. 18 вариантов, обязательные и условные действия.',False),('activity','UML · от приёмки до выдачи','Дорожки показывают ответственность. Результаты мастера записывает диспетчер.',False)]:
+        for key,title,hint,land in [('use-case','UML · варианты использования','Менеджер, дежурный и служба печати Windows. 18 вариантов, обязательные и условные действия.',False),('activity','UML · от приёмки до выдачи','Дорожки показывают ответственность. Результаты мастера записывает дежурный.',False)]:
             target=t/(key+'.pdf');figure(target,key,title,hint,land);entries.append((title,target))
         entries.append(('IDEF0 · контекст и декомпозиция',DOC/'diagrams'/'IDEF0.pdf'))
-        figure(t/'er.pdf','er','ER · целевая реляционная модель','18 таблиц. PK — первичный ключ, FK — внешний, UQ — уникальный. Это проект БД, не зависимость EXE.',True);entries.append(('ER · целевая реляционная модель',t/'er.pdf'));entries.append(('Макеты · 12 экранов Desktop',DOC/'mockups'/'Desktop.pdf'))
+        figure(t/'er.pdf','er','ER · рабочая реляционная модель','20 таблиц. PK — первичный ключ, FK — внешний, UQ — уникальный. Запись и выдача данных через процедуры.',True);entries.append(('ER · рабочая реляционная модель',t/'er.pdf'));entries.append(('Макеты · 12 экранов Desktop',DOC/'mockups'/'Desktop.pdf'))
         entries.append(('Приложение § 8 · 5 эскизов Mobile (проект)',DOC/'mockups'/'Mobile-design.pdf'))
         cover(t/'cover.pdf',entries); w=PdfWriter();w.append(t/'cover.pdf',outline_item='Паспорт и оглавление')
         for name,path in entries:w.append(path,outline_item=name)
-        w.add_metadata({'/Title':'РемБюро · Настольное рабочее место диспетчера','/Subject':'Ремонт бытовой техники · требования, архитектура, диаграммы и макеты'});w.write(DOC/'RemBuro-Desktop.pdf');w.close()
+        w.add_metadata({'/Title':'РемБюро · Менеджер и дежурный мастерской','/Subject':'Ремонт бытовой техники · требования, архитектура, диаграммы и макеты'});w.write(DOC/'RemBuro-Desktop.pdf');w.close()
 
 if __name__=='__main__': main()

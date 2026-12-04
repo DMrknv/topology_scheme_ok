@@ -1,5 +1,5 @@
 using System;
-using System.IO;
+using System.Threading.Tasks;
 using System.Reflection;
 using System.Threading;
 using System.Windows;
@@ -22,16 +22,25 @@ namespace RemBuro
                     FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("ru-RU")));
                     var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
                     using (var r = Assembly.GetExecutingAssembly().GetManifestResourceStream("RemBuro.Theme.xaml")) app.Resources = (ResourceDictionary)XamlReader.Load(r);
-                    string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemBuro");
-                    app.Startup += (sender,args) => app.Dispatcher.BeginInvoke(new Action(() => {
-                        bool remembered = Session.Remembered(dir); var service = new LocalDeskService(dir);
-                        while (true) {
-                            if (!remembered) { var login = new Login(dir); app.MainWindow = login; if (login.ShowDialog() != true) break; }
-                            var shell = new Shell(service, dir); app.MainWindow = shell; shell.ShowDialog();
-                            if (!shell.SignedOut) break; remembered = false;
-                        }
-                        app.Shutdown();
-                    }));
+                    var endpoint = Session.Endpoint(Environment.GetEnvironmentVariable("REMBURO_API_URL"));
+                    app.Startup += async (sender,args) => {
+                        await Task.Yield();
+                        try {
+                            using (var service = new DeskService(endpoint)) {
+                                while (true) {
+                                    var login=new Login(service); app.MainWindow=login;
+                                    if (login.ShowDialog()!=true) break;
+                                    var shell=new Shell(service); app.MainWindow=shell;
+                                    Action expired=() => shell.Dispatcher.BeginInvoke(new Action(shell.EndSession));
+                                    service.Expired+=expired;
+                                    try { shell.ShowDialog(); } finally { service.Expired-=expired; }
+                                    try { await service.Logout(); } catch (Exception) { MessageBox.Show("Локальный сеанс закрыт. Сервер не подтвердил отзыв; токен ограничен сроком действия.","РемБюро"); }
+                                    if (!shell.SignedOut) break;
+                                }
+                            }
+                        } catch (Exception e) { MessageBox.Show(e.Message,"РемБюро"); }
+                        finally { app.Shutdown(); }
+                    };
                     app.Run();
                 } catch (Exception ex) { MessageBox.Show("Не удалось запустить РемБюро.\n" + ex.GetBaseException().Message, "РемБюро", MessageBoxButton.OK, MessageBoxImage.Error); }
             }

@@ -12,7 +12,11 @@ test(
   { timeout: 90000 },
   async (t) => {
     const root = fileURLToPath(new URL('..', import.meta.url));
-    const server = await preview({ root, base: '/atlas-test/', preview: { host: '0.0.0.0', port: 0 } });
+    const server = await preview({
+      root,
+      base: '/atlas-test/',
+      preview: { host: '0.0.0.0', port: 0 },
+    });
     t.after(() => server.close());
     const base = 'http://127.0.0.1:' + server.httpServer.address().port + '/atlas-test/';
     const browser = await chromium.launch({
@@ -29,7 +33,10 @@ test(
     await page.goto(base);
     await page.getByRole('heading', { name: 'Атлас мастерской' }).waitFor();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-    assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.ready).scope), base);
+    assert.equal(
+      await page.evaluate(async () => (await navigator.serviceWorker.ready).scope),
+      base
+    );
     const nav = async (hash) => {
       await page.evaluate((hash) => {
         location.hash = hash;
@@ -48,22 +55,27 @@ test(
       await page.getByRole('heading', { name: 'Закладки', exact: true }).waitFor();
       assert.equal(await page.locator('.catalog-entry').count(), 1);
       await page.reload();
-      await page.getByRole('button', { name: 'Убрать из закладок: Требования к системе' }).waitFor();
+      await page
+        .getByRole('button', { name: 'Убрать из закладок: Требования к системе' })
+        .waitFor();
       await nav('#/recent');
       await page.getByRole('heading', { name: 'Недавние материалы' }).waitFor();
       await page.getByRole('heading', { name: 'Требования к системе' }).waitFor();
       await page.keyboard.press('Control+k');
       const input = page.getByRole('combobox', { name: 'Запрос для поиска' });
-      await input.fill('operations consume');
+      await input.fill('rb_consume');
       await input.press('Enter');
-      await page.getByRole('heading', { name: 'Operations.cs', exact: true }).waitFor();
+      await page.getByRole('heading', { name: 'procedures.sql', exact: true }).waitFor();
       await page.getByRole('button', { name: /Расход детали/ }).click();
-      assert.match(await page.locator('.code-line').first().innerText(), /void Consume/);
+      assert.match(
+        await page.locator('.code-line').first().innerText(),
+        /CREATE PROCEDURE rb_consume/
+      );
       await page.getByRole('button', { name: 'Весь файл' }).click();
       assert.ok((await page.locator('.code-line').count()) > 80);
       await nav('#/code');
       await page.getByRole('button', { name: 'Предметная модель', exact: true }).click();
-      assert.equal(await page.locator('.catalog-entry').count(), 5);
+      assert.equal(await page.locator('.catalog-entry').count(), 4);
       await page.getByRole('textbox', { name: 'Поиск в разделе' }).fill('zzz-no-such-file');
       await page.getByRole('button', { name: 'Сбросить поиск и фильтры' }).click();
       assert.ok((await page.locator('.catalog-entry').count()) > 45);
@@ -126,7 +138,9 @@ test(
         assert.deepEqual([actual.status, actual.header], [206, '%PDF-']);
         await nav('#/docs/docs/diagrams/er.png');
         await page.getByRole('button', { name: 'Оригинал', exact: true }).click();
-        await page.waitForFunction(() => document.querySelector('.diagram-view img')?.naturalWidth > 0);
+        await page.waitForFunction(
+          () => document.querySelector('.diagram-view img')?.naturalWidth > 0
+        );
         await page.getByRole('button', { name: 'Офлайн', exact: true }).click();
         await page.getByText('Офлайн-копия готова').waitFor();
         await page.keyboard.press('Escape');

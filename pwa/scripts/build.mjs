@@ -11,6 +11,8 @@ const ROOT = path.dirname(path.resolve(APP));
 const OUT = path.join(APP, 'dist');
 const skip = new Set(['node_modules', 'dist', 'obj', 'bin', '.git', '.vs', '__pycache__', '.venv']);
 const formats = {
+  sql: 'SQL',
+  php: 'PHP',
   cs: 'C#',
   xaml: 'XAML',
   csproj: 'XML',
@@ -36,10 +38,17 @@ const formats = {
   png: 'PNG',
 };
 const sourceExt = new Set(
-  'cs xaml csproj manifest sln ps1 py yml csv txt mjs js jsx html css json svg webmanifest'.split(' ')
+  'cs xaml csproj manifest sln ps1 py yml csv txt mjs js jsx html css json svg webmanifest'.split(
+    ' '
+  )
 );
 const docExt = new Set(['md', 'drawio', 'puml', 'png', 'pdf']);
-const extras = ['release/RemBuro.exe', 'release/RemBuro-Solution.zip'];
+const extras = [
+  'release/RemBuro.exe',
+  'release/RemBuro-Solution.zip',
+  'release/RemBuro-MySQL8.sql',
+  'release/RemBuro-Server.zip',
+];
 const extension = (p) => p.split('.').pop().toLowerCase();
 async function* walk(root, prefix = '') {
   for (const file of await readdir(path.join(root, prefix), { withFileTypes: true })) {
@@ -49,7 +58,21 @@ async function* walk(root, prefix = '') {
   }
 }
 export async function authoredFiles() {
-  const paths = ['README.md', 'RemBuro.sln', '.gitignore', 'release/SHA256SUMS'];
+  // Database workspaces may also contain .env files and SQL dumps. Never walk that directory.
+  const publicDatabaseFiles = ['README.md', 'schema.sql', 'procedures.sql', 'verify.sql'];
+  const paths = [
+    'server/public/index.php',
+    'server/private/database.php',
+    'server/private/config.example.php',
+    'server/private/gateway.php',
+    'server/private/create-user.php',
+    'tests/gateway.php',
+    'README.md',
+    'RemBuro.sln',
+    '.gitignore',
+    'release/SHA256SUMS',
+    ...publicDatabaseFiles.map((f) => 'database/' + f),
+  ];
   for (const dir of ['desktop', 'tests', 'tools', 'samples', '.github/workflows', 'pwa', 'docs']) {
     for await (const file of walk(path.join(ROOT, dir))) {
       const ext = extension(file);
@@ -91,7 +114,8 @@ export async function catalog() {
         ...(steps ? resolveSteps(entry.path, bytes.toString('utf8'), steps) : {}),
         bytes: bytes.length,
         format:
-          (entry.path === 'release/SHA256SUMS' ? 'SHA256' : formats[extension(entry.path)]) || 'CFG',
+          (entry.path === 'release/SHA256SUMS' ? 'SHA256' : formats[extension(entry.path)]) ||
+          'CFG',
         url: './library/' + entry.path.replace(/(^|\/)\./g, '$1dot-') + (steps ? '.txt' : ''),
       };
     })

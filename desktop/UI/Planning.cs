@@ -17,9 +17,13 @@ namespace RemBuro.UI
             Heading("График работ","Перенесите карточку на мастера. Без мыши: откройте заявку → Назначить.");
             var p = new DockPanel(); var date = Date(boardDay); date.SelectedDateChanged += (s,e) => { if (date.SelectedDate.HasValue) { boardDay = date.SelectedDate.Value; Render(); } };
             Dock(p,Bar(Button("← День",() => { boardDay = boardDay.AddDays(-1); Render(); }),date,Button("День →",() => { boardDay = boardDay.AddDays(1); Render(); }),Button("Сегодня",() => { boardDay = DateTime.Today; Render(); })),System.Windows.Controls.Dock.Top);
+            if (Manager) Dock(p,Bar(Button("Добавить мастера",() => {
+                var f=new Editor(this,"Новый мастер","Мастер — ресурс графика, а не роль входа."); var name=f.Field("Имя мастера",Input()); var slots=f.Field("Мест в день (1–24)",Input());
+                f.Run(()=>service.AddTech(name.Text,Count(slots)),Saved);
+            })),System.Windows.Controls.Dock.Top);
             var cols = Columns(Enumerable.Repeat(1d,data.Team.Count+1).ToArray()); var team = new Tech[]{ null }.Concat(data.Team).ToArray();
             for (int i = 0; i < team.Length; i++) {
-                var t = team[i]; var jobs = data.Orders.Where(o => Stage.Open(o.Status) && o.TechId == t?.Id && (t == null || o.Planned == boardDay)).OrderBy(o => o.Due).ToList();
+                var t = team[i]; var jobs = data.Orders.Where(o => o.IsOpen && o.TechId == t?.Id && (t == null || o.Planned == boardDay)).OrderBy(o => o.Due).ToList();
                 var list = new StackPanel(); var header = Text(t == null ? "Без назначения" : t.Name,16,Ink,true); list.Children.Add(header); var count = Text(t == null ? jobs.Count + " в очереди" : jobs.Count + " / " + t.Slots + " мест",12,t != null && jobs.Count >= t.Slots ? Rust : Muted,true); count.Margin = M(0,2,0,9); list.Children.Add(count);
                 foreach (var o in jobs) {
                     var card = Button("",() => ShowOrder(o.Id)); card.Content = Stack(Text(o.Number,12,Green,true),Text(Operations.FindDevice(data,o.DeviceId).Caption,15,Ink,true),Text(o.Status + "   ·   до " + Day(o.Due),12,Muted)); card.HorizontalContentAlignment = HorizontalAlignment.Left; card.Padding = new Thickness(8); card.Margin = M(0,0,0,7);
@@ -49,8 +53,8 @@ namespace RemBuro.UI
                 if (j % 7 == 0) grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); var d = start.AddDays(j); bool today = d == DateTime.Today;
                 var cell = Stack(Text(today ? d.Day + " · сегодня" : d.Day.ToString(),13,today ? Green : Muted,true));
                 foreach (var o in data.Orders.Where(x => x.Due == d).OrderBy(x => x.Id)) {
-                    var b = Button(o.Number,() => ShowOrder(o.Id)); bool live = Stage.Open(o.Status); b.MinHeight = 24; b.FontSize = 12; b.Padding = M(3,2,3,2); b.Margin = M(0,3,0,0);
-                    b.Background = B(!live ? "#EBEEEB" : d < DateTime.Today ? Blush : today ? "#FAE9BB" : "#DAEFD9"); b.Foreground = B(!live ? Muted : d < DateTime.Today ? Rust : Ink); b.ToolTip = o.Status + " · " + o.Fault; cell.Children.Add(b);
+                    var b = Button(o.Number,() => ShowOrder(o.Id)); bool live = o.IsOpen; b.MinHeight = 24; b.FontSize = 12; b.Padding = M(3,2,3,2); b.Margin = M(0,3,0,0);
+                    b.Background = B(!live ? "#EBEEEB" : o.Overdue ? Blush : today ? "#FAE9BB" : "#DAEFD9"); b.Foreground = B(!live ? Muted : o.Overdue ? Rust : Ink); b.ToolTip = o.Status + " · " + o.Fault; cell.Children.Add(b);
                 }
                 var bg = Box(cell,!week && d.Month != calendarDay.Month ? "#F1F4F0" : "White",5,today ? Green : Line,4); bg.MinHeight = week ? 200 : 76; bg.Margin = new Thickness(1); At(grid,bg,j%7,1+j/7);
             }

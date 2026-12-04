@@ -1,19 +1,22 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
+using System.Globalization;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
 using System.Threading.Tasks;
-using System.Xml;
-using System.Xml.Serialization;
+using System.Web.Script.Serialization;
 using RemBuro.Domain;
 
 namespace RemBuro.Services
 {
-    // The view depends on operations, not on paths or SQL. A future HTTP adapter can implement this contract.
     public interface IDeskService
     {
+        Session Identity { get; }
         Task<Workshop> Read();
-        Task<Workshop> Save(Device d);
+        Task<Workshop> Save(Device device);
         Task<Workshop> Remove(int device);
         Task<Workshop> Import(IEnumerable<Device> devices);
         Task<Workshop> OpenOrder(int device, string fault, string priority, DateTime due, bool warranty);
@@ -22,69 +25,75 @@ namespace RemBuro.Services
         Task<Workshop> SetProtocol(int order, string diagnosis, string works, decimal price);
         Task<Workshop> Consume(int order, int part, int qty);
         Task<Workshop> Receive(int part, int qty);
+        Task<Workshop> AddPart(string article,string name,decimal price,int minimum);
+        Task<Workshop> AddTech(string name,int slots);
+        Task<Report> GetReport(DateTime from,DateTime to);
     }
-    public sealed class LocalDeskService : IDeskService
+    public sealed class DeskService : IDeskService, IDisposable
     {
-        readonly object gate = new object();
-        readonly string path;
-        static readonly XmlSerializer Serializer = new XmlSerializer(typeof(Workshop));
-        public LocalDeskService(string directory) { path = Path.Combine(directory, "workshop.xml"); }
-        Workshop Load()
+        readonly HttpClient http;
+        readonly Uri endpoint;
+        public Session Identity { get; private set; }
+        public event Action Expired;
+        public DeskService(Uri endpoint) : this(endpoint,new HttpClientHandler { AllowAutoRedirect=false, UseCookies=false }) { }
+        internal DeskService(Uri endpoint,HttpMessageHandler handler) {
+            this.endpoint=Session.Endpoint(endpoint.AbsoluteUri);
+            http=new HttpClient(handler) { Timeout=TimeSpan.FromSeconds(25), MaxResponseContentBufferSize=16*1024*1024 };
+        }
+        public sealed class Envelope<T> { public T data { get; set; } public string error { get; set; } }
+        public sealed class Changed { public int Id { get; set; } }
+        async Task<T> Send<T>(string action, object args)
         {
-            if (!File.Exists(path)) {
-                if (File.Exists(path + ".bak")) throw new DeskError("Основной файл отсутствует. Восстановите workshop.xml из резервной копии (см. README).");
-                var demo = Demo.Create(); Persist(demo); return demo;
+            var json=new JavaScriptSerializer { MaxJsonLength=16*1024*1024 };
+            using (var request=new HttpRequestMessage(HttpMethod.Post,endpoint)) {
+                if (Identity!=null) request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",Identity.Token);
+                request.Content=new StringContent(json.Serialize(new {action,args}),Encoding.UTF8,"application/json");
+                try {
+                    using (var response=await http.SendAsync(request)) {
+                        if (response.StatusCode==HttpStatusCode.Unauthorized && Identity!=null) { Identity=null; Expired?.Invoke(); }
+                        if (response.Content.Headers.ContentType?.MediaType!="application/json") throw new DeskError("Служба вернула не JSON. Проверьте HTTPS-адрес и установку шлюза.");
+                        var body=await response.Content.ReadAsStringAsync();
+                        if (!response.IsSuccessStatusCode) {
+                            var problem=json.Deserialize<Envelope<object>>(body);
+                            throw new DeskError(problem?.error ?? "Служба отклонила запрос.");
+                        }
+                        var result=json.Deserialize<Envelope<T>>(body);
+                        if (result==null || (object)result.data==null) throw new DeskError("Неполный ответ службы.");
+                        return result.data;
+                    }
+                } catch (HttpRequestException) { throw new DeskError("Нет защищённого соединения со службой. Проверьте сеть и сертификат. Перед повтором записи обновите реестр."); }
+                  catch (TaskCanceledException) { throw new DeskError("Истекло время ожидания. Перед повтором операции проверьте результат по F5."); }
             }
-            using (var stream = File.OpenRead(path))
-            using (var reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null })) {
-                Workshop s;
-                try { s = (Workshop)Serializer.Deserialize(reader); }
-                catch (InvalidOperationException) { throw new DeskError("Не удалось прочитать workshop.xml. Файл не изменён. Порядок восстановления — в README."); }
-                if (s.Version != 1) throw new DeskError("Неизвестная версия файла мастерской. Данные не изменены.");
-                if (!Intact(s)) throw new DeskError("Нарушена целостность workshop.xml. Снимок не изменён; восстановите резервную копию (см. README).");
-                return s;
-            }
         }
-        static bool Intact(Workshop s)
-        {
-            if (s.Devices == null || s.Team == null || s.Stock == null || s.Orders == null) return false;
-            if (s.Devices.Any(d => d == null || d.Id <= 0 || string.IsNullOrWhiteSpace(d.Serial)) ||
-                s.Team.Any(t => t == null || t.Id <= 0 || t.Slots < 1) ||
-                s.Stock.Any(p => p == null || p.Id <= 0 || p.Stock < 0 || p.Minimum < 0 || p.Price < 0) ||
-                s.Orders.Any(o => o == null || o.Id <= 0 || o.Parts == null || o.History == null || !Stage.All.Contains(o.Status))) return false;
-            var devices = new HashSet<int>(s.Devices.Select(d => d.Id));
-            var team = new HashSet<int>(s.Team.Select(t => t.Id));
-            var parts = new HashSet<int>(s.Stock.Select(p => p.Id));
-            return devices.Count == s.Devices.Count && team.Count == s.Team.Count && parts.Count == s.Stock.Count &&
-                s.Devices.Select(d => d.Serial).Distinct(StringComparer.OrdinalIgnoreCase).Count() == devices.Count &&
-                s.Orders.Select(o => o.Id).Distinct().Count() == s.Orders.Count &&
-                !s.Orders.Where(o => Stage.Open(o.Status)).GroupBy(o => o.DeviceId).Any(g => g.Count() > 1) &&
-                s.Orders.All(o => devices.Contains(o.DeviceId) && o.TechId.HasValue == o.Planned.HasValue &&
-                    (!o.TechId.HasValue || team.Contains(o.TechId.Value)) && o.Labor >= 0 &&
-                    (o.Status == Stage.Issued) == o.IssuedAt.HasValue && o.History.All(h => h != null) &&
-                    o.Parts.All(u => u != null && parts.Contains(u.PartId) && u.Quantity > 0 && u.UnitPrice >= 0));
+        public async Task Login(string email,string password) {
+            var session=await Send<Session>("login",new { email,password }); session.Validate(); Identity=session;
         }
-        void Persist(Workshop s)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)); var temp = path + ".tmp";
-            try {
-                using (var file = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None)) { Serializer.Serialize(file, s); file.Flush(true); }
-                if (File.Exists(path)) File.Replace(temp, path, path + ".bak"); else File.Move(temp, path);
-            } finally { if (File.Exists(temp)) File.Delete(temp); }
+        public async Task Logout() { try { if (Identity!=null) await Send<Changed>("logout",new object()); } finally { Identity=null; } }
+        public void Dispose() { Identity=null; http.Dispose(); }
+        public async Task<Workshop> Read() {
+            var snapshot=await Send<Workshop>("read",new object()); snapshot.RefreshedAt=DateTime.Now; return snapshot;
         }
-        Task<Workshop> Run(Action<Workshop> edit = null)
-        {
-            return Task.Run(() => { lock (gate) { var s = Load(); if (edit != null) { edit(s); Persist(s); } return s; } });
+        static string Day(DateTime? date) { return date?.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture); }
+        static object Payload(Device d) { return new { d.Serial,d.Category,d.Brand,d.Model,d.Owner,d.Branch,WarrantyUntil=Day(d.WarrantyUntil) }; }
+        async Task<Workshop> Change(string action,object args) {
+            var changed=await Send<Changed>(action,args);
+            try { var s=await Read(); s.ChangedId=changed.Id; return s; }
+            catch (Exception) { throw new DeskError("Операция проведена в БД, но перечитать данные не удалось. Не повторяйте запись: обновите реестр (F5) или войдите снова."); }
         }
-        public Task<Workshop> Read() { return Run(); }
-        public Task<Workshop> Save(Device d) { return Run(s => Operations.SaveDevice(s, d)); }
-        public Task<Workshop> Remove(int id) { return Run(s => Operations.DeleteDevice(s, id)); }
-        public Task<Workshop> Import(IEnumerable<Device> devices) { return Run(s => { foreach (var d in devices) Operations.SaveDevice(s, d); }); }
-        public Task<Workshop> OpenOrder(int id, string fault, string priority, DateTime due, bool warranty) { return Run(s => Operations.CreateOrder(s, id, fault, priority, due, warranty)); }
-        public Task<Workshop> Assign(int order, int? tech, DateTime? day) { return Run(s => Operations.Assign(s, order, tech, day)); }
-        public Task<Workshop> SetStage(int order, string status, string reason) { return Run(s => Operations.ChangeStage(s, order, status, reason)); }
-        public Task<Workshop> SetProtocol(int order, string diagnosis, string works, decimal labor) { return Run(s => Operations.Protocol(s, order, diagnosis, works, labor)); }
-        public Task<Workshop> Consume(int order, int part, int qty) { return Run(s => Operations.Consume(s, order, part, qty)); }
-        public Task<Workshop> Receive(int part, int qty) { return Run(s => Operations.Receive(s, part, qty)); }
+        public Task<Workshop> Save(Device d) { return Change("save",new {id=d.Id,row=Payload(d)}); }
+        public Task<Workshop> Remove(int id) { return Change("remove",new {id}); }
+        public Task<Workshop> Import(IEnumerable<Device> devices) { return Change("import",new {rows=devices.Select(Payload).ToArray()}); }
+        public Task<Workshop> OpenOrder(int id,string fault,string priority,DateTime due,bool warranty) { return Change("open",new {id,fault,priority,due=Day(due),warranty}); }
+        public Task<Workshop> Assign(int id,int? tech,DateTime? date) { return Change("assign",new {id,tech,day=Day(date)}); }
+        public Task<Workshop> SetStage(int id,string stage,string reason) { return Change("stage",new {id,stage,reason}); }
+        public Task<Workshop> SetProtocol(int id,string diagnosis,string works,decimal labor) { return Change("protocol",new {id,diagnosis,works,labor}); }
+        public Task<Workshop> Consume(int id,int part,int qty) { return Change("consume",new {id,part,qty}); }
+        public Task<Workshop> Receive(int part,int qty) { return Change("receive",new {part,qty}); }
+        public Task<Workshop> AddPart(string article,string name,decimal price,int minimum) { return Change("part",new {article,name,price,minimum}); }
+        public Task<Workshop> AddTech(string name,int slots) { return Change("tech",new {name,slots}); }
+        public async Task<Report> GetReport(DateTime from,DateTime to) {
+            var rows=await Send<List<Metric>>("report",new {from=Day(from),to=Day(to)});
+            return new Report { Period=from.ToString("dd.MM.yyyy")+" — "+to.ToString("dd.MM.yyyy"),Rows=rows };
+        }
     }
 }

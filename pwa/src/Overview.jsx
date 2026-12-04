@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpenCheck, Compass, History, Play, Route } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpenCheck,
+  Compass,
+  History,
+  Play,
+  Route,
+} from 'lucide-react';
 import { Empty, ItemRow, ProgressBar, sections, useAtlas } from './shared.jsx';
 import { two, word } from './core.js';
 import { lessons } from './lessons.js';
@@ -19,7 +27,7 @@ export default function Overview() {
   const featured = (
     recent
       ? reader.recent.slice(0, 3)
-      : ['docs/requirements.md', 'docs/architecture.md', 'desktop/Domain/Operations.cs']
+      : ['docs/requirements.md', 'docs/architecture.md', 'database/procedures.sql']
   )
     .map((p) => byPath.get(p))
     .filter(Boolean);
@@ -143,7 +151,7 @@ export default function Overview() {
             <div className="route-cap">
               <Route size={16} /> УЧЕБНЫЙ МАРШРУТ
             </div>
-            <h3>Путь диспетчера</h3>
+            <h3>Путь сотрудника</h3>
             <p>Один ремонт за семь шагов.</p>
             <div className="progress-label">
               <span>Ваш прогресс</span>

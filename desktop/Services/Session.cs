@@ -1,36 +1,28 @@
 using System;
-using System.IO;
-using System.Security.Cryptography;
-using System.Text;
+using System.Text.RegularExpressions;
+using RemBuro.Domain;
 
 namespace RemBuro.Services
 {
-    // Offline training identity, not a replacement for server-side authentication.
-    public static class Session
+    // Only in process memory; never trust a role selected or saved on this computer.
+    public sealed class Session
     {
-        public const string Email = "desk@remburo.test";
-        static readonly byte[] Entropy = Encoding.UTF8.GetBytes("RemBuro/Desktop/session-v1");
-        public static bool Verify(string email, string password)
+        public string Token { get; set; }
+        public string Role { get; set; }
+        public string Name { get; set; }
+        public bool IsManager { get { return Role == "manager"; } }
+        public string RoleName { get { return IsManager ? "Менеджер" : "Дежурный"; } }
+        internal void Validate()
         {
-            if (!string.Equals(email?.Trim(), Email, StringComparison.OrdinalIgnoreCase) || password == null || password.Length > 128) return false;
-            using (var k = new Rfc2898DeriveBytes(password, Encoding.UTF8.GetBytes("RemBuro.demo.001"), 100000, HashAlgorithmName.SHA256)) {
-                var expected = Convert.FromBase64String("0cJqfuayX6Z0tfTB2yin1GxCGZxjtWCfM+xS3zCiCFU="); var got = k.GetBytes(expected.Length);
-                int diff = 0; for (int i = 0; i < got.Length; i++) diff |= got[i] ^ expected[i]; return diff == 0;
-            }
+            if ((Role != "manager" && Role != "duty") || !Regex.IsMatch(Token ?? "", @"\A[A-F0-9]{64}\z"))
+                throw new DeskError("Служба не подтвердила роль и сеанс.");
         }
-        static string FileAt(string dir) { return Path.Combine(dir, "session.bin"); }
-        public static bool Remembered(string dir)
+        internal static Uri Endpoint(string value)
         {
-            if (!File.Exists(FileAt(dir))) return false;
-            try {
-                var data = ProtectedData.Unprotect(File.ReadAllBytes(FileAt(dir)), Entropy, DataProtectionScope.CurrentUser);
-                return data.Length == 8 && BitConverter.ToInt64(data, 0) > DateTime.UtcNow.Ticks;
-            } catch (CryptographicException) { return false; } catch (IOException) { return false; } catch (UnauthorizedAccessException) { return false; }
-        }
-        public static void Set(string dir, bool remember)
-        {
-            if (!remember) { if (File.Exists(FileAt(dir))) File.Delete(FileAt(dir)); return; }
-            Directory.CreateDirectory(dir); File.WriteAllBytes(FileAt(dir), ProtectedData.Protect(BitConverter.GetBytes(DateTime.UtcNow.AddHours(12).Ticks), Entropy, DataProtectionScope.CurrentUser));
+            Uri uri;
+            if (!Uri.TryCreate(value, UriKind.Absolute, out uri) || uri.Scheme != Uri.UriSchemeHttps || uri.UserInfo.Length != 0 || uri.Query.Length != 0 || uri.Fragment.Length != 0)
+                throw new DeskError("Администратор должен задать REMBURO_API_URL: полный HTTPS-адрес службы index.php, без паролей и параметров.");
+            return uri;
         }
     }
 }

@@ -8,9 +8,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: microsoft/setup-msbuild@v2
+      - name: Preserve the exact EXE distributed to users
+        shell: powershell
+        run: |
+          $kit = New-Item -ItemType Directory "$env:RUNNER_TEMP\RemBuro-kit"
+          Copy-Item release\RemBuro.exe $kit
       - name: Build solution and run domain and WPF checks
         shell: powershell
         run: .\tools\build.ps1 -WindowsChecks
+      - name: Run the same Windows checks against the shipped EXE
+        shell: powershell
+        run: |
+          $kit = "$env:RUNNER_TEMP\RemBuro-kit"
+          Copy-Item tests\bin\Release\RemBuro.Checks.exe* $kit
+          & "$kit\RemBuro.Checks.exe" --windows
+          if ($LASTEXITCODE -ne 0) { throw 'Distributed EXE did not pass the Windows checks.' }
       - uses: actions/upload-artifact@v4
         with:
           name: RemBuro-Windows

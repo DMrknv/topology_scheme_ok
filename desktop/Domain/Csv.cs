@@ -46,7 +46,7 @@ namespace RemBuro.Domain
         {
             var rows = new List<ImportLine>();
             // Isolated scratch registry: preview must never mutate the live snapshot.
-            var scratch = new Workshop { Devices = current.Devices.ToList() };
+            var serials = new HashSet<string>(current.Devices.Select(d => d.Serial), StringComparer.OrdinalIgnoreCase);
             using (var r = new StringReader(text.TrimStart('\ufeff'))) {
                 if (!string.Equals(r.ReadLine()?.Trim(), Header, StringComparison.OrdinalIgnoreCase)) throw new DeskError("Ожидается заголовок: " + Header);
                 string line; int n = 1;
@@ -62,7 +62,8 @@ namespace RemBuro.Domain
                             warranty = date;
                         }
                         var d = new Device { Category = v[0], Brand = v[1], Model = v[2], Serial = v[3], Owner = v[4], Branch = v[5], WarrantyUntil = warranty };
-                        Operations.SaveDevice(scratch, d); row.Device = d; row.Result = "Готово к импорту";
+                        if (v.Take(6).Any(string.IsNullOrWhiteSpace)) throw new DeskError("Заполните обязательные поля.");
+                        if (!serials.Add(d.Serial)) throw new DeskError("Серийный номер уже есть в реестре или файле."); row.Device = d; row.Result = "Готово к импорту";
                     } catch (DeskError e) { row.Result = e.Message; }
                 }
             }

@@ -8,11 +8,20 @@ import powershell from 'highlight.js/lib/languages/powershell';
 import json from 'highlight.js/lib/languages/json';
 import css from 'highlight.js/lib/languages/css';
 import yaml from 'highlight.js/lib/languages/yaml';
-import { ArrowDownToLine, ChevronLeft, ChevronRight, CodeXml, FileCode2, ListTree } from 'lucide-react';
+import sql from 'highlight.js/lib/languages/sql';
+import php from 'highlight.js/lib/languages/php';
+import {
+  ArrowDownToLine,
+  ChevronLeft,
+  ChevronRight,
+  CodeXml,
+  FileCode2,
+  ListTree,
+} from 'lucide-react';
 import { Back, Related, Star, useText } from './shared.jsx';
 import { two, word } from './core.js';
-Object.entries({ csharp, xml, javascript, python, powershell, json, css, yaml }).forEach(([id, fn]) =>
-  hljs.registerLanguage(id, fn)
+Object.entries({ csharp, xml, javascript, python, powershell, json, css, yaml, sql, php }).forEach(
+  ([id, fn]) => hljs.registerLanguage(id, fn)
 );
 const langs = {
   'C#': 'csharp',
@@ -27,6 +36,8 @@ const langs = {
   PY: 'python',
   PS1: 'powershell',
   YAML: 'yaml',
+  SQL: 'sql',
+  PHP: 'php',
 };
 function CodeLine({ value, language }) {
   // Only escaped highlighter output becomes markup. Plain formats are rendered by React.
@@ -98,7 +109,8 @@ export default function Source({ item }) {
         <div>
           <span className="format">{item.format}</span>
           <span>
-            {item.lines} {word(item.lines, 'строка', 'строки', 'строк')} · {item.steps.length} фрагм.
+            {item.lines} {word(item.lines, 'строка', 'строки', 'строк')} · {item.steps.length}{' '}
+            фрагм.
           </span>
         </div>
         <a className="download" href={item.url} download={item.title}>
@@ -136,7 +148,11 @@ export default function Source({ item }) {
             <CodeXml size={16} /> {item.title}
           </span>
           <div>
-            <button className={!full ? 'on' : ''} onClick={() => setFull(false)} aria-pressed={!full}>
+            <button
+              className={!full ? 'on' : ''}
+              onClick={() => setFull(false)}
+              aria-pressed={!full}
+            >
               Фрагмент
             </button>
             <button className={full ? 'on' : ''} onClick={() => setFull(true)} aria-pressed={full}>

@@ -15,14 +15,24 @@ namespace RemBuro.UI
     internal sealed partial class Shell
     {
         List<ImportLine> preview; string importNote = "Файл ещё не выбран.";
+        Report report;
         DateTime reportFrom = DateTime.Today.AddDays(-30), reportTo = DateTime.Today;
         void StockPage()
         {
             Heading("Склад запчастей","Приход пополняет остаток. Расход привязан к протоколу и сохраняет цену на момент списания.");
-            var grid = Table("Артикул|2","Запчасть|4","Остаток|2","Минимум|2","Цена|2","Контроль|3"); grid.ItemsSource = data.Stock.OrderBy(p => p.Article).Select(p => new Row(p.Id,p.Article,p.Name,p.Stock.ToString(),p.Minimum.ToString(),Report.Money(p.Price),p.Stock <= p.Minimum ? "Пополнить" : "Достаточно"));
-            var page = new DockPanel(); Dock(page,Bar(Button("+  Приход",() => Selected(grid,id => {
-                var part = Operations.FindPart(data,id); var f = new Editor(this,"Приход запчасти",part.Name + "   ·   Сейчас: " + part.Stock + " шт.","Оприходовать"); var qty = f.Field("Количество, шт.",Input("1")); f.Run(() => service.Receive(id,Count(qty)),Saved);
-            }),true),Button("Списать в заявку",() => Selected(grid,id => ConsumeForm(null,Operations.FindPart(data,id))))),System.Windows.Controls.Dock.Top); page.Children.Add(grid); content.Content = page;
+            var grid = Table("Артикул|2","Запчасть|4","Остаток|2","Минимум|2","Цена|2","Контроль|3"); grid.ItemsSource = data.Stock.OrderBy(p => p.Article).Select(p => new Row(p.Id,p.Article,p.Name,p.Stock.ToString(),p.Minimum.ToString(),Report.Money(p.Price),p.NeedsRestock ? "Пополнить" : "Достаточно"));
+            var page = new DockPanel(); var actions=Bar(Button("Списать в заявку",() => Selected(grid,id => ConsumeForm(null,Operations.FindPart(data,id)))));
+            if (Manager) {
+                actions.Children.Add(Button("+ Приход",() => Selected(grid,id => {
+                    var f=new Editor(this,"Приход запчасти",Operations.FindPart(data,id).Name); var qty=f.Field("Количество",Input()); f.Run(()=>service.Receive(id,Count(qty)),Saved);
+                })));
+                actions.Children.Add(Button("Новый артикул",() => {
+                    var f=new Editor(this,"Запчасть","Остаток при создании — ноль. Поставку оформите приходом.");
+                    var a=f.Field("Артикул",Input()); var n=f.Field("Название",Input()); var price=f.Field("Цена, ₽",Input()); var min=f.Field("Минимум, шт.",Input("0"));
+                    f.Run(()=> { decimal v; int m; if (!decimal.TryParse(price.Text.Replace('.',','),out v) || !int.TryParse(min.Text,out m)) throw new DeskError("Проверьте цену и минимум."); return service.AddPart(a.Text,n.Text,v,m); },Saved);
+                }));
+            }
+            Dock(page,actions,System.Windows.Controls.Dock.Top); page.Children.Add(grid); content.Content = page;
         }
         void ImportPage()
         {
@@ -44,14 +54,14 @@ namespace RemBuro.UI
         void MonitorPage()
         {
             Heading("Монитор мастерской","Состояние техники и простои открытых заказов. Обновление каждые 30 секунд, пока окно активно.");
-            var p = new DockPanel(); var signals = Box(Stack(Text("ТРЕБУЮТ ВНИМАНИЯ",11,Rust,true),Text("Просрочено: " + Late + "   ·   Срочные заявки: " + data.Orders.Count(o => Stage.Open(o.Status) && o.Priority == "Срочный") + "   ·   На минимуме: " + Low + " поз.",17,Ink,true),Text("Пополнить: " + (Low == 0 ? "нет" : string.Join(", ",data.Stock.Where(x => x.Stock <= x.Minimum).Select(x => x.Name))),13,Muted)),Late+Low > 0 ? Blush : Pale,12); signals.Margin = M(0,0,0,10); Dock(p,signals,System.Windows.Controls.Dock.Top);
-            var g = Table("Серийный №|3","Модель|4","Мастерская|3","Состояние|3","В сервисе, дн.|3","Сигнал|3"); g.ItemsSource = data.Devices.Select(d => new { d, o = data.Active(d.Id) }).OrderBy(x => x.o?.Due ?? DateTime.MaxValue).Select(x => new Row(x.d.Id,x.d.Serial,x.d.Caption,x.d.Branch,data.Condition(x.d.Id),x.o == null ? "—" : (DateTime.Today-x.o.Received.Date).Days.ToString(),x.o == null ? "—" : x.o.Due < DateTime.Today ? "Просрочено" : x.o.Priority == "Срочный" ? "Срочно" : "По плану")); OpenRow(g,ShowDevice); p.Children.Add(g); content.Content = p;
+            var p = new DockPanel(); var signals = Box(Stack(Text("ТРЕБУЮТ ВНИМАНИЯ",11,Rust,true),Text("Просрочено: " + Late + "   ·   Срочные заявки: " + data.Orders.Count(o => o.IsOpen && o.Priority == "Срочный") + "   ·   На минимуме: " + Low + " поз.",17,Ink,true),Text("Пополнить: " + (Low == 0 ? "нет" : string.Join(", ",data.Stock.Where(x => x.NeedsRestock).Select(x => x.Name))),13,Muted)),Late+Low > 0 ? Blush : Pale,12); signals.Margin = M(0,0,0,10); Dock(p,signals,System.Windows.Controls.Dock.Top);
+            var g = Table("Серийный №|3","Модель|4","Мастерская|3","Состояние|3","В сервисе, дн.|3","Сигнал|3"); g.ItemsSource = data.Devices.Select(d => new { d, o = d.ActiveOrderId.HasValue ? Operations.FindOrder(data,d.ActiveOrderId.Value) : null }).OrderBy(x => x.o?.Due ?? DateTime.MaxValue).Select(x => new Row(x.d.Id,x.d.Serial,x.d.Caption,x.d.Branch,x.d.Condition,x.o == null ? "—" : x.o.DaysInService.ToString(),x.o == null ? "—" : x.o.Overdue ? "Просрочено" : x.o.Priority == "Срочный" ? "Срочно" : "По плану")); OpenRow(g,ShowDevice); p.Children.Add(g); content.Content = p;
         }
         void ReportsPage()
         {
             Heading("Отчёты мастерской","Выдачи и суммы — по дате выдачи, загрузка мастеров — по дню запланированной работы.");
-            var report = Report.Build(data,reportFrom,reportTo); var p = new DockPanel(); var from = Date(reportFrom); var to = Date(reportTo);
-            Dock(p,Bar(Text("С",13,Muted,true),from,Text("По",13,Muted,true),to,Button("Применить",() => { try { var a = NeedDate(from); var b = NeedDate(to); if (b < a) throw new DeskError("Конец периода раньше начала."); reportFrom = a; reportTo = b; Render(); } catch (DeskError ex) { MessageBox.Show(this,ex.Message,"Период"); } },true)),System.Windows.Controls.Dock.Top);
+            var p = new DockPanel(); var from = Date(reportFrom); var to = Date(reportTo);
+            Dock(p,Bar(Text("С",13,Muted,true),from,Text("По",13,Muted,true),to,Button("Применить",() => { try { var a = NeedDate(from); var b = NeedDate(to); if (b < a) throw new DeskError("Конец периода раньше начала."); Do(async () => { var result=await service.GetReport(a,b); report=result; reportFrom=a; reportTo=b; Render(); }); } catch (DeskError ex) { MessageBox.Show(this,ex.Message,"Период"); } },true)),System.Windows.Controls.Dock.Top);
             var applied = Text("Отчёт за " + report.Period,17,Ink,true); applied.Margin = M(0,3,0,9); Dock(p,applied,System.Windows.Controls.Dock.Top);
             Dock(p,Bar(Button("Сохранить CSV…",() => Export(report,false)),Button("Сохранить PDF…",() => Export(report,true))),System.Windows.Controls.Dock.Top); var grid = Table("Показатель|3","Значение|2"); grid.ItemsSource = report.Rows.Select(r => new Row(0,r.Name,r.Value)); p.Children.Add(grid); content.Content = p;
         }

@@ -19,6 +19,18 @@ entity users {
   role_id : FK
   email : UQ
   full_name, password_hash
+  enabled, login_window, login_attempts
+}
+entity app_sessions {
+  * token_digest : PK
+  --
+  user_id : FK
+  expires_at
+}
+entity technicians {
+  * id : PK
+  --
+  name : UQ
   daily_limit
 }
 entity workshops {
@@ -31,12 +43,12 @@ entity appliance_models {
   * id : PK
   --
   category, brand, model
-  UQ(brand, model)
+  UQ(category, brand, model)
 }
 entity clients {
   * id : PK
   --
-  alias, phone : UQ(phone)
+  alias, phone : UQ
   email : UQ
 }
 entity appliances {
@@ -57,6 +69,8 @@ entity work_orders {
   * id : PK
   --
   intake_id : FK, UQ
+  appliance_id : FK
+  open_appliance_id : UQ
   number : UQ
   status, priority, due_on
   issued_at
@@ -66,7 +80,7 @@ entity work_slots {
   --
   order_id : FK, UQ
   technician_id : FK
-  planned_on
+  planned_on, slot_no
 }
 entity warranty_cases {
   * id : PK
@@ -134,7 +148,8 @@ clients ||--o{ repair_intakes
 appliances ||--o{ repair_intakes
 repair_intakes ||--o| work_orders
 work_orders ||--o| work_slots
-users ||--o{ work_slots
+users ||--o{ app_sessions
+technicians ||--o{ work_slots
 work_orders ||--o| warranty_cases
 work_orders ||--o| protocols
 service_rates |o--o{ protocols

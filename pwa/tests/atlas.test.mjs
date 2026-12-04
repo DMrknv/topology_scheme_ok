@@ -37,12 +37,10 @@ test('stale source anchors fail instead of showing unrelated code', () =>
     /якорь/
   ));
 test('search includes paths, symbols, Russian spelling and tutorial keywords', () => {
-  assert.ok(
-    findItems(items, 'operations consume').some((i) => i.path === 'desktop/Domain/Operations.cs')
-  );
+  assert.ok(findItems(items, 'rb_consume').some((i) => i.path === 'database/procedures.sql'));
   assert.ok(
     findItems(items, 'приемка').some(
-      (i) => i.path === 'docs/criteria.md' || i.path === 'desktop/Domain/Operations.cs'
+      (i) => i.path === 'docs/criteria.md' || i.path === 'database/procedures.sql'
     )
   );
   assert.equal(findItems(items, 'несуществующийфайл!!').length, 0);
@@ -80,4 +78,29 @@ test('independent desk procedures have distinct deep links and real references',
     assert.ok(t.directions.length >= 2 && t.expected.length > 30);
     assert.ok(t.refs.every((r) => paths.has(r)));
   }
+});
+
+test('the atlas distributes the database setup scripts, not runtime secrets or dumps', () => {
+  const published = [...paths]
+    .filter((p) => p.startsWith('database/'))
+    .map((p) => p.slice(9))
+    .sort();
+  assert.deepEqual(published, ['README.md', 'procedures.sql', 'schema.sql', 'verify.sql']);
+  assert.deepEqual([...paths].filter((p) => p.startsWith('server/')).sort(), [
+    'server/private/config.example.php',
+    'server/private/create-user.php',
+    'server/private/database.php',
+    'server/private/gateway.php',
+    'server/public/index.php',
+  ]);
+  assert.ok(
+    items
+      .filter((i) => i.path.endsWith('.php'))
+      .every((i) => i.format === 'PHP' && i.url.endsWith('.php.txt'))
+  );
+  assert.ok(
+    items
+      .filter((i) => i.path.endsWith('.sql'))
+      .every((i) => i.format === 'SQL' && i.url.endsWith('.sql.txt'))
+  );
 });
